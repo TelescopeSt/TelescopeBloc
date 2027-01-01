@@ -6,33 +6,33 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> demoNode: aGroupName at: anEntity [
 
 	^ (visualization > aGroupName) allNodes detect: [ :node | node entity = anEntity ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> mouseEnter: aNode [
 
 	(connector elementFromTLDrawable: aNode) dispatchEvent: BlMouseEnterEvent new.
 	connector view space settleForDuration: 300 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> mouseLeave: aNode [
 
 	(connector elementFromTLDrawable: aNode) dispatchEvent: BlMouseLeaveEvent new.
 	connector view space settleForDuration: 300 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> nodeRectangleInWindow: aNode [
 
 	^ (connector elementFromTLDrawable: aNode) boundsInSpace asRectangle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> openNodeWith: anInteraction [
 
 	| node |
@@ -43,7 +43,7 @@ TLBlocConnectorPopUpTest >> openNodeWith: anInteraction [
 	^ node
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> openNodeWithPopUp: aPosition [
 	"Opens a visualization of a node, whose pop up says hello: it is placed at the position, or at the default one when it is nil. Answers the node"
 
@@ -52,7 +52,7 @@ TLBlocConnectorPopUpTest >> openNodeWithPopUp: aPosition [
 	^ self openNodeWith: action onMouseOver
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> openPopUpDemo [
 
 	visualization := TLDemos examplePopUp.
@@ -61,13 +61,13 @@ TLBlocConnectorPopUpTest >> openPopUpDemo [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> popUpRectangle [
 
 	^ self popUps first boundsInSpace asRectangle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorPopUpTest >> popUps [
 
 	^ connector view space root children select: [ :child | child class = TLBlocPopUpElement ]

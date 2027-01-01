@@ -4,8 +4,9 @@ I test the feedback a visualization gives under the mouse: the outline of the no
 Class {
 	#name : 'TLBlocConnectorHoverTest',
 	#superclass : 'TLBlocConnectorTest',
-	#category : 'Telescope-Bloc-Tests',
-	#package : 'Telescope-Bloc-Tests'
+	#category : 'Telescope-Bloc-Tests-Connector',
+	#package : 'Telescope-Bloc-Tests',
+	#tag : 'Connector'
 }
 
 { #category : 'helpers' }

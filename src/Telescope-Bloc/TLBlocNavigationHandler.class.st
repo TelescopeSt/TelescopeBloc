@@ -13,6 +13,12 @@ Class {
 	#tag : 'Navigation'
 }
 
+{ #category : 'testing' }
+TLBlocNavigationHandler class >> isAbstract [
+
+	^ self == TLBlocNavigationHandler
+]
+
 { #category : 'instance creation' }
 TLBlocNavigationHandler class >> on: aVisualization [
 
@@ -21,14 +27,14 @@ TLBlocNavigationHandler class >> on: aVisualization [
 		  yourself
 ]
 
-{ #category : 'installing' }
+{ #category : 'api - hooks' }
 TLBlocNavigationHandler >> onInstalledIn: anElement [
 
 	super onInstalledIn: anElement.
 	root := anElement
 ]
 
-{ #category : 'installing' }
+{ #category : 'api - hooks' }
 TLBlocNavigationHandler >> onUninstalledIn: anElement [
 
 	super onUninstalledIn: anElement.

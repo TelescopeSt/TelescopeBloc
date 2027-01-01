@@ -57,14 +57,14 @@ TLBlocConnectionLoop >> directionForOffset: anOffset [
 	^ angle sin @ angle cos negated
 ]
 
-{ #category : 'accessing' }
+{ #category : 'labels' }
 TLBlocConnectionLoop >> labelCenterFor: anExtent gap: aGap [
 	"The label is beyond the loop, away from the node, in the direction of the loop"
 
 	^ self middlePoint + (direction * (direction x abs * anExtent x / 2 + (direction y abs * anExtent y / 2) + aGap))
 ]
 
-{ #category : 'accessing' }
+{ #category : 'route' }
 TLBlocConnectionLoop >> middleDirection [
 	"The loop is symmetrical around its direction, along which the label goes: the middle of the loop is crossed perpendicularly"
 

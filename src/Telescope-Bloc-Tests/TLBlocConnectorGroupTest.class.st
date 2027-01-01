@@ -9,26 +9,26 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorGroupTest >> clickNodeOfEntity: anEntity [
 
 	(connector elementFromTLDrawable: (self nodeOfEntity: anEntity)) dispatchEvent: BlClickEvent new.
 	connector view space settleForDuration: 1500 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorGroupTest >> groupElement: aName [
 
 	^ (connector elementFromTLDrawable: visualization > aName) element
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorGroupTest >> nodeOfEntity: anEntity [
 
 	^ visualization allNodes detect: [ :node | node entity = anEntity ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorGroupTest >> openGroupsWithMovingNodes [
 	"The demo of the nodes which move to the other group when they are clicked: a to d in the first group, e to h in the second one"
 
@@ -45,7 +45,7 @@ TLBlocConnectorGroupTest >> openGroupsWithMovingNodes [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorGroupTest >> rectangleOfGroup: aName [
 
 	^ (connector elementFromTLDrawable: visualization > aName) encompassingRectangle

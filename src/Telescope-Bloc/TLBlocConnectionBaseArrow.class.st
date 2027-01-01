@@ -1,3 +1,6 @@
+"
+I am the arrow at the start of the line of a connection, which points into the source node. The substyle `base` of the style sheet of the connection asks for me.
+"
 Class {
 	#name : 'TLBlocConnectionBaseArrow',
 	#superclass : 'TLBlocConnectionArrow',

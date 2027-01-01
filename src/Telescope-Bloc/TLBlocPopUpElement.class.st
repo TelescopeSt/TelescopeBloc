@@ -22,7 +22,7 @@ TLBlocPopUpElement class >> closeIn: aRoot [
 	(aRoot children select: [ :child | child class = self ]) do: #removeFromParent
 ]
 
-{ #category : 'showing' }
+{ #category : 'testing' }
 TLBlocPopUpElement class >> isShownIn: aRoot [
 
 	^ aRoot children anySatisfy: [ :child | child class = self ]
@@ -151,6 +151,7 @@ TLBlocPopUpElement >> lines [
 TLBlocPopUpElement >> owner [
 	"The element of the node the pop up is shown for"
 
+	<ignoreChanelCleaners: #( ChanelProtocolOfOverridesCleaner )>
 	^ owner
 ]
 

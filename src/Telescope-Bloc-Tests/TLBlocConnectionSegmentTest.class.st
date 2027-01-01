@@ -68,7 +68,7 @@ TLBlocConnectionSegmentTest >> testLabelOfADiagonalSegmentDoesNotTouchTheLine [
 	center := segment labelCenterFor: extent gap: 3.
 	label := GRectangle origin: center - (extent / 2) corner: center + (extent / 2).
 	line := GLine through: segment start asGPoint and: segment end asGPoint.
-	self assert: (label intersectionsWithLine: line) isEmpty.
+	self assertEmpty: (label intersectionsWithLine: line).
 	"The label stays at the middle of the line, only moved away from it"
 	middle := segment start + segment end / 2.
 	self assert: (center - middle dotProduct: (segment end - segment start) normalized) abs < 0.01

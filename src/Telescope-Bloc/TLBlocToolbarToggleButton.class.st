@@ -12,7 +12,7 @@ Class {
 	#tag : 'Elements'
 }
 
-{ #category : 'accessing' }
+{ #category : 'actions' }
 TLBlocToolbarToggleButton >> activate [
 	"Switches the button, and tells the action the new state. The mouse is over the button since it was clicked"
 
@@ -29,7 +29,7 @@ TLBlocToolbarToggleButton >> hoverColor [
 		  ifFalse: [ super hoverColor ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'initialization' }
 TLBlocToolbarToggleButton >> initialize [
 	"A button which is on or off, and looks pressed when it is on. It is off until it is told otherwise"
 
@@ -37,7 +37,7 @@ TLBlocToolbarToggleButton >> initialize [
 	super initialize
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocToolbarToggleButton >> isOn [
 
 	^ isOn
@@ -50,7 +50,7 @@ TLBlocToolbarToggleButton >> isOn: aBoolean [
 	self background: self restColor
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocToolbarToggleButton >> isToggle [
 
 	^ true

@@ -1,3 +1,6 @@
+"
+I am the arrow centered on the middle of the line of a connection, which points backwards, to the source node. The substyle `middleReversed` of the style sheet of the connection asks for me.
+"
 Class {
 	#name : 'TLBlocConnectionMiddleReversedArrow',
 	#superclass : 'TLBlocConnectionMiddleArrow',

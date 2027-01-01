@@ -6,20 +6,20 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> click: aLabel in: aMenuElement [
 
 	(aMenuElement items detect: [ :item | item label = aLabel ]) dispatchEvent: BlClickEvent new.
 	connector view space settleForDuration: 300 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> dishes [
 
 	^ #( 'french fries' 'potatoes' 'mashed potatoes' 'baked potatoes' )
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> hover: aLabel in: aMenuElement [
 
 	(aMenuElement items detect: [ :item | item label = aLabel ]) dispatchEvent: BlMouseEnterEvent new.
@@ -38,13 +38,13 @@ TLBlocConnectorMenuTest >> item: aLabel in: aMenuElement [
 	^ aMenuElement items detect: [ :item | item label = aLabel ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> labelsOf: aMenuElement [
 
 	^ aMenuElement items collect: #label as: Array
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> menuElements [
 
 	^ self popup
@@ -52,7 +52,7 @@ TLBlocConnectorMenuTest >> menuElements [
 		  ifNotNil: [ :popup | popup children select: [ :child | child class = TLBlocMenuElement ] ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> nodeElement: anEntity [
 
 	^ connector elementFromTLDrawable: (visualization allNodes detect: [ :node | node entity = anEntity ])
@@ -74,7 +74,7 @@ TLBlocConnectorMenuTest >> openMenuWithASubmenu [
 	^ self menuElements first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> openWithChoices: aBlock [
 	"Opens a visualization of two nodes, whose menu has a choice of dishes: the block receives the node and the choice"
 
@@ -84,7 +84,7 @@ TLBlocConnectorMenuTest >> openWithChoices: aBlock [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> popup [
 
 	^ connector view space root children
@@ -92,7 +92,7 @@ TLBlocConnectorMenuTest >> popup [
 		  ifNone: [ nil ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> pressOn: anElement button: aButton at: aPoint [
 	"The position is the one in the window, as Bloc gives it. The screen position is the one on the desktop, which is not the same"
 
@@ -104,7 +104,7 @@ TLBlocConnectorMenuTest >> pressOn: anElement button: aButton at: aPoint [
 	connector view space settleForDuration: 300 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorMenuTest >> rightClickOn: anElement at: aPoint [
 
 	self pressOn: anElement button: BlMouseButton secondary at: aPoint

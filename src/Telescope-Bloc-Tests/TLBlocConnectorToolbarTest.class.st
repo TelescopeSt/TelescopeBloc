@@ -6,33 +6,33 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> click: aLabel [
 
 	(self toolbar buttonLabeled: aLabel) dispatchEvent: BlClickEvent new.
 	self settle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> contentPointUnderTheCenterOfTheWindow [
 	"The point of the visualization, in its own coordinates, which is at the center of the window"
 
 	^ connector view space extent / 2 - self originOfTheView / connector view zoom
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> exportFile: anExtension [
 
 	^ FileLocator temp / ('telescope-bloc-export-' , UUID new asString36 , '.' , anExtension)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> popUpShown [
 
 	^ TLBlocPopUpElement shownIn: connector view space root
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> settleLongEnoughForATooltip [
 
 	connector view space settleForDuration: 1300 milliSeconds
@@ -140,7 +140,7 @@ TLBlocConnectorToolbarTest >> testLeavingAButtonHidesItsTooltip [
 { #category : 'tests' }
 TLBlocConnectorToolbarTest >> testOtherButtonsAreNotToggles [
 
-	#( 'Fit' '+' '-' 'PNG' 'SVG' ) do: [ :label | self assert: (self toolbar buttonLabeled: label) isToggle not ]
+	#( 'Fit' '+' '-' 'PNG' 'SVG' ) do: [ :label | self deny: (self toolbar buttonLabeled: label) isToggle ]
 ]
 
 { #category : 'tests' }
@@ -255,7 +255,7 @@ TLBlocConnectorToolbarTest >> testZoomOutButtonZoomsOut [
 	self assert: connector view zoom < zoomBefore
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorToolbarTest >> toolbar [
 
 	^ connector view toolbar

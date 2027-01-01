@@ -47,8 +47,10 @@ Legend
 - The legend of a visualization is made of the entries of Telescope, static or dynamic, as a TLBlocLegendElement in the window, which keeps its element when the legend is made again.
 
 Not implemented
-- #generatePopupInteraction: and #generateBasicInteraction:onNode:, which nothing calls.
-- The property showChildrenConnectionsOnParent, which Telescope does not define.
+- #generateBasicInteraction:onNode:, which nothing calls.
+- The property showChildrenConnectionsOnParent, which Telescope does not implement.
+- #generateClientInteraction:onDrawable:targetingDrawable:, because the client interactions are for a web browser.
+- #notify:forVisualization:.
 "
 Class {
 	#name : 'TLBlocConnector',
@@ -158,7 +160,7 @@ TLBlocConnector >> actedDrawableFor: aTLDrawable targeting: aTargetDrawable [
 		  ifFalse: [ aTLDrawable ]
 ]
 
-{ #category : 'generation - connection' }
+{ #category : 'view' }
 TLBlocConnector >> addElementConnectionInView: element [
 
 	self view content addChild: element.
@@ -168,14 +170,14 @@ TLBlocConnector >> addElementConnectionInView: element [
 	element toNode registerConnection: element
 ]
 
-{ #category : 'triggers' }
+{ #category : 'view' }
 TLBlocConnector >> addElementInteractionInView: anElement [
 	"The element of a trigger is already in its node, where it was placed"
 
 	
 ]
 
-{ #category : 'generation - legend' }
+{ #category : 'view' }
 TLBlocConnector >> addElementLegendInView: legend [
 	"The legend is in the window, not in the view, so that the zoom does not move it"
 
@@ -205,7 +207,7 @@ TLBlocConnector >> addHandlerOn: anEventClass to: anElement for: aTLDrawable do:
 	^ handler
 ]
 
-{ #category : 'animation' }
+{ #category : 'testing' }
 TLBlocConnector >> animatesTransitions [
 	"The transitions are animated unless the animations of the layouts are off"
 
@@ -257,7 +259,7 @@ TLBlocConnector >> closePopUpOf: anElement [
 	(TLBlocPopUpElement shownIn: anElement space root) ifNotNil: [ :popUp | popUp owner == anElement ifTrue: [ popUp removeFromParent ] ]
 ]
 
-{ #category : 'updating - shape' }
+{ #category : 'initialization' }
 TLBlocConnector >> closeVisualization [
 	"Closes the window of the visualization"
 
@@ -317,7 +319,7 @@ TLBlocConnector >> createElementConnection: aTLConnection From: fromNode to: toN
 		  yourself
 ]
 
-{ #category : 'triggers' }
+{ #category : 'generation - interaction' }
 TLBlocConnector >> createElementFromTrigger: aTLShapeTrigger [
 	"A trigger is a small node element with the style of the trigger. It has a label when its style gives one, such as the + and - of the default trigger of a composite node. It is a child of the element of its node, so that it follows it"
 
@@ -372,6 +374,7 @@ TLBlocConnector >> createLegendFrom: legendItems [
 TLBlocConnector >> createMenuFor: aTLDrawable [
 	"The menu of a drawable opens at the mouse when its element is clicked with the secondary button. The position of the event is the one in the window, where the menu is placed. The press is for the innermost node under the pointer. Telescope fills the menu with the entries of the menu interactions of the drawable. A drawable which has a right click interaction does that instead: its menu only reminds that the right click does something"
 
+	<ignoreChanelCleaners: #( ChanelRemoveUnecesaryNotCleaner )>
 	| menu element |
 	menu := TLBlocMenu new.
 	menu theme: self theme.
@@ -387,7 +390,7 @@ TLBlocConnector >> createMenuFor: aTLDrawable [
 	^ menu
 ]
 
-{ #category : 'generation - group' }
+{ #category : 'generation - node' }
 TLBlocConnector >> define: parentCompositeElement asParentFor: aGroupOfChildren [
 	"The element of the group of the children goes inside of the element of the composite node"
 
@@ -411,7 +414,7 @@ TLBlocConnector >> easeColorsOf: anElement [
 	self animatesTransitions ifTrue: [ anElement easeColorsDuring: self colorTransitionDuration ]
 ]
 
-{ #category : 'generation - interaction' }
+{ #category : 'testing' }
 TLBlocConnector >> event: aMouseEvent isForElement: anElement [
 	"The mouse events go up from the element under the pointer to its parents, which are the nodes which contain it. An event is for the nearest node or connection from the element under the pointer: the label of a node is for the node, and the children of a composite node are not for the composite"
 
@@ -534,7 +537,7 @@ TLBlocConnector >> generateDoubleClickInteraction: aTLDoubleClickInteraction onD
 			(self event: event isForElement: element) ifTrue: [ self executeAnimatingFrom: (self elementFromTLDrawable: acted) do: [ self executeInteraction: aTLDoubleClickInteraction forDrawable: acted ] ] ]
 ]
 
-{ #category : 'generation - interaction' }
+{ #category : 'generation - interactions' }
 TLBlocConnector >> generateDropInteraction: aTLDropInteraction onDrawable: aTLDrawable targetingDrawable: aTargetDrawable [
 	"The action of the interaction is executed with the node which the user dropped on the element of the target, as the parameter"
 
@@ -752,7 +755,7 @@ TLBlocConnector >> interpolate: aStartAndEnd at: aProgress [
 	^ aStartAndEnd key + (aStartAndEnd value - aStartAndEnd key * aProgress)
 ]
 
-{ #category : 'triggers' }
+{ #category : 'testing' }
 TLBlocConnector >> isTrigger: aTLDrawable [
 
 	^ aTLDrawable class = TLShapeTrigger
@@ -886,7 +889,7 @@ TLBlocConnector >> pendingSizes [
 	^ pendingSizes ifNil: [ pendingSizes := IdentityDictionary new ]
 ]
 
-{ #category : 'triggers' }
+{ #category : 'layout' }
 TLBlocConnector >> placeElement: anElement correspondingToTrigger: aTLShapeTrigger relativeToDrawable: aTLDrawable [
 	"The trigger is a child of the element of the drawable, and its center is on the side of the position of the trigger of the style sheet of the drawable: on the right by default"
 
@@ -919,7 +922,7 @@ TLBlocConnector >> rememberStartsOf: group from: previousPlacements [
 		(previousPlacements at: item ifAbsent: [ animationOrigin ifNotNil: [ :origin | item placementCenteredAt: origin ] ]) ifNotNil: [ :start | pendingStarts at: item ifAbsentPut: [ start ] ] ]
 ]
 
-{ #category : 'updating' }
+{ #category : 'view' }
 TLBlocConnector >> removeElementConnectionFromView: element [
 	connections remove: element ifAbsent: [  ].
 	element fromNode unregisterConnection: element.
@@ -927,7 +930,7 @@ TLBlocConnector >> removeElementConnectionFromView: element [
 	element removeFromParent
 ]
 
-{ #category : 'updating' }
+{ #category : 'drawing - removing' }
 TLBlocConnector >> removeElementFromView: element associatedToDrawable: aTLDrawable [
 
 	element removeFromParent
@@ -939,13 +942,13 @@ TLBlocConnector >> removeElementLegendItemFromView: element [
 	self flag: #TODO
 ]
 
-{ #category : 'triggers' }
+{ #category : 'view' }
 TLBlocConnector >> removeElementnteractionFromView: anElement [
 
 	anElement removeFromParent
 ]
 
-{ #category : 'generation - group' }
+{ #category : 'removing - group' }
 TLBlocConnector >> removeGroup: aTLGroup [
 	"The children of a composite node are removed with their group: its node is not as big as them any more"
 
@@ -1164,7 +1167,7 @@ TLBlocConnector >> updateConnections [
 	self watchTheObstaclesOfTheConnections
 ]
 
-{ #category : 'updating - shape' }
+{ #category : 'updating - connection' }
 TLBlocConnector >> updateEdgeOf: aConnection [
 	"An interaction changed the style of the connection, for example to highlight it: the element is made again from the style sheet, and the connections are drawn again once the update is done"
 
@@ -1172,7 +1175,7 @@ TLBlocConnector >> updateEdgeOf: aConnection [
 	self easeColorsOf: (self elementFromTLDrawable: aConnection)
 ]
 
-{ #category : 'updating - interaction' }
+{ #category : 'updating - node' }
 TLBlocConnector >> updateElementNodeOf: aNode [
 	"An interaction changed the style or the entity of the node, for example to highlight it or to move it: the element is made again from the style sheet, and its label follows the entity. The style of its triggers may depend on it too"
 
@@ -1196,7 +1199,7 @@ TLBlocConnector >> updateInteractionsOf: aDrawable [
 	self generateInteractionsOf: aDrawable targetingDrawable: aDrawable
 ]
 
-{ #category : 'updating' }
+{ #category : 'updating - legend' }
 TLBlocConnector >> updateLegend: aTLLegend [
 	"The legend is made again when something asked for it, for example when the entries changed: it depends on the nodes, which an update may have changed. The element of the previous legend is not removed first: the view keeps it and gives it the new entries, so that the legend does not jump to the top of the window while a new element waits for its layout"
 
@@ -1223,7 +1226,7 @@ TLBlocConnector >> updateRouteOf: aConnection among: someNodeElements [
 			 ifFalse: [ #(  ) ])
 ]
 
-{ #category : 'triggers' }
+{ #category : 'updating - interaction' }
 TLBlocConnector >> updateShapeTrigger: aTLShapeTrigger [
 	"The style of a trigger changed, for example because its node was expanded: its element is made again from the style, and its label too"
 
@@ -1240,7 +1243,7 @@ TLBlocConnector >> updateTriggersOf: aNode [
 	triggerForInteractionAndDrawable keysAndValuesDo: [ :interactionAndDrawable :trigger | interactionAndDrawable value == aNode ifTrue: [ self updateShapeTrigger: trigger ] ]
 ]
 
-{ #category : 'updating' }
+{ #category : 'view' }
 TLBlocConnector >> updateViewForVisualization: aTLVisualization [
 	"The elements are updated one by one, and the layouts have put them at their final place. The visualization is fitted into its window if a layout was applied again and the auto fit is on, then the items which moved are animated, and the connections have to join the nodes again: some were added or removed, and the nodes have moved"
 

@@ -17,7 +17,7 @@ TLBlocConnectorCompositeTest >> cornerRadiusOfEntity: anEntity [
 		  ifFalse: [ 0 ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> countClicksOfEntities: someEntities [
 	"Opens the composites 30 > 6 > 2 and 3, 5, where a click on the nodes of the given entities increments their own counter. Answers a dictionary of the counters"
 
@@ -34,7 +34,7 @@ TLBlocConnectorCompositeTest >> countClicksOfEntities: someEntities [
 	^ counters
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> dragFrom: anElement at: aPoint by: aVector [
 	"Presses on the element, moves the mouse and releases it, like the user. The positions are the ones of the window"
 
@@ -62,13 +62,13 @@ TLBlocConnectorCompositeTest >> dragFrom: anElement at: aPoint by: aVector [
 	connector view space settleForDuration: 500 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> elementOfEntity: anEntity [
 
 	^ connector elementFromTLDrawable: (self nodeOfEntity: anEntity)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> labelRectangleOfEntity: anEntity [
 
 	| label |
@@ -76,13 +76,13 @@ TLBlocConnectorCompositeTest >> labelRectangleOfEntity: anEntity [
 	^ label boundsInSpace asRectangle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> nodeOfEntity: anEntity [
 
 	^ visualization allNodesRecursively detect: [ :node | node entity = anEntity ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> openCompositeAndASiblingWithDropRecorder: aCollection [
 	"The composite node 30 and the node 7 are in the visualization, and the composite is the only one which has a drop interaction, which records the entity of the dropped node"
 
@@ -94,7 +94,7 @@ TLBlocConnectorCompositeTest >> openCompositeAndASiblingWithDropRecorder: aColle
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> openWithComposite: anEntity expanded: aBoolean [
 
 	self prepareComposites.
@@ -104,7 +104,7 @@ TLBlocConnectorCompositeTest >> openWithComposite: anEntity expanded: aBoolean [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> openWithComposite: anEntity expanded: aBoolean labelPosition: aPosition [
 	"The labels of all the nodes are at the position, and the label of the composite 6 is long"
 
@@ -121,7 +121,7 @@ TLBlocConnectorCompositeTest >> openWithComposite: anEntity expanded: aBoolean l
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> prepareComposites [
 	"The entity 30 has the children 6 and 5, and 6 has the children 2 and 3: the nodes of the other entities have no child. Telescope gives the same property to the children"
 
@@ -139,7 +139,7 @@ TLBlocConnectorCompositeTest >> prepareComposites [
 	visualization nodeCreationStrategy beRecursive
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorCompositeTest >> rectangleOfEntity: anEntity [
 
 	^ (self elementOfEntity: anEntity) boundsInSpace asRectangle
@@ -355,7 +355,7 @@ TLBlocConnectorCompositeTest >> testCompositesCanBeNested [
 { #category : 'tests' }
 TLBlocConnectorCompositeTest >> testConnectionBetweenChildrenJoinsThemInsideTheComposite [
 
-	| composite connection |
+	| connection |
 	self openWithComposite: 6 expanded: true.
 	(self nodeOfEntity: 2) connectTo: (self nodeOfEntity: 3).
 	visualization update.

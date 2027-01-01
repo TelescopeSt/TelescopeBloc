@@ -1,3 +1,6 @@
+"
+I am the arrow centered on the middle of the line of a connection, which points along the line. The substyle `middle` of the style sheet of the connection asks for me.
+"
 Class {
 	#name : 'TLBlocConnectionMiddleArrow',
 	#superclass : 'TLBlocConnectionArrow',

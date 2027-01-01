@@ -9,7 +9,7 @@ Class {
 { #category : 'tests' }
 TLBlocThemeTest >> testAvailableThemesAreTheLightTheDarkAndTheDarkBlueOnes [
 
-	self assert: (TLBlocTheme available collect: #class) asSet equals: {
+	self assert: (TLBlocTheme available collect: #class as: Set) equals: {
 			TLBlocLightTheme.
 			TLBlocDarkTheme.
 			TLBlocDarkBlueTheme } asSet

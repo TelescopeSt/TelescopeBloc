@@ -63,13 +63,13 @@ TLBlocConnectorNavigationTest >> scroll: aVector at: aPoint [
 			 yourself)
 ]
 
-{ #category : 'running' }
+{ #category : 'events' }
 TLBlocConnectorNavigationTest >> scrollDownAt: aPoint [
 
 	self scroll: (BlVector x: 0 y: -1) at: aPoint
 ]
 
-{ #category : 'running' }
+{ #category : 'events' }
 TLBlocConnectorNavigationTest >> scrollUpAt: aPoint [
 
 	self scroll: (BlVector x: 0 y: 1) at: aPoint
@@ -88,7 +88,7 @@ TLBlocConnectorNavigationTest >> setUp [
 	self settle
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 TLBlocConnectorNavigationTest >> settle [
 	connector view space settleForDuration: 1 seconds
 ]

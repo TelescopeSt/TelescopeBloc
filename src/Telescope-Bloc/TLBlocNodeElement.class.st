@@ -182,7 +182,7 @@ TLBlocNodeElement >> fitToChildren [
 	| rectangle padding target |
 	childrenGroup ifNil: [ ^ self ].
 	fittedHeaderExtent := self headerExtent.
-	childrenGroup isEmpty ifTrue: [
+	childrenGroup ifEmpty: [
 			self resizeTo: ownDimension.
 			^ self updateCorners ].
 	rectangle := childrenGroup localRectangle.
@@ -225,7 +225,7 @@ TLBlocNodeElement >> fractionOf: aSide [
 TLBlocNodeElement >> hasRoundedCorners [
 	"A composite node whose children are shown has rounded corners when it is a rectangle: it reads as a container. A collapsed one looks like the other nodes, and the other shapes keep theirs"
 
-	^ shape = TLRectangle and: [ childrenGroup isNotNil and: [ childrenGroup isEmpty not ] ]
+	^ shape = TLRectangle and: [ childrenGroup isNotNil and: [ childrenGroup isNotEmpty ] ]
 ]
 
 { #category : 'children' }
@@ -273,7 +273,7 @@ TLBlocNodeElement >> headerWidth [
 		  ifNotNil: [ :label | label extent x ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> height [
 	"The height of the node, which is the one of its dimension, as its width"
 
@@ -312,12 +312,12 @@ TLBlocNodeElement >> innerBorder [
 	^ innerBorder
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocNodeElement >> isNode [
 	^ true
 ]
 
-{ #category : 'triggers' }
+{ #category : 'testing' }
 TLBlocNodeElement >> isTrigger [
 	"A trigger is a small node element on the side of another node, which executes an action when it is clicked"
 
@@ -428,7 +428,7 @@ TLBlocNodeElement >> placementCenteredAt: aCenter [
 	^ aCenter - (dimension / 2)
 ]
 
-{ #category : 'layout' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> position: aCenter [
 	"The layouts of Telescope place a node by its center, and Bloc places an element by its top left corner. Only the setter is the one of Telescope: Bloc reads #position to draw the element, so it must keep answering the top left corner. A node with a fixed position stays there: the layout counts it to place the others, but does not move it"
 
@@ -580,7 +580,7 @@ TLBlocNodeElement >> wasDragged: aBoolean [
 	wasDragged := aBoolean
 ]
 
-{ #category : 'accessing' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> width [
 	"The width of the node, which is the one of its dimension: the layouts of Telescope ask it, and a Bloc element has no extent before it is laid out. Bloc advises not to redefine it: the extent of a node is always its dimension, so it does not change what Bloc sees"
 

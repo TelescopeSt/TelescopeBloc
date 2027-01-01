@@ -6,7 +6,7 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> dragFrom: anElement at: aPoint by: aVector [
 	"Presses on the element, moves the mouse and releases it, like the user"
 
@@ -34,7 +34,7 @@ TLBlocConnectorTriggerTest >> dragFrom: anElement at: aPoint by: aVector [
 	connector view space settleForDuration: 500 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> openNodeWithTrigger: aTriggerStyle counting: aCounter [
 	"Opens a visualization of the node 1, with a trigger which increments the counter for the node. The style of the trigger is a block, or a symbol. Answers the node"
 
@@ -50,7 +50,7 @@ TLBlocConnectorTriggerTest >> openNodeWithTrigger: aTriggerStyle counting: aCoun
 	^ node
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> plainTrigger [
 
 	^ [ :style :element |  ]
@@ -169,7 +169,7 @@ TLBlocConnectorTriggerTest >> testRemovingTheShapeInteractionRemovesTheTrigger [
 	element := connector elementFromTLDrawable: node.
 	interaction := node allInteractions detect: [ :each | each class = TLShapeInteraction ].
 	connector removeShapeInteraction: interaction forDrawable: node.
-	self assert: (element children select: [ :child | child class = TLBlocNodeElement ]) isEmpty
+	self assertEmpty: (element children select: [ :child | child class = TLBlocNodeElement ])
 ]
 
 { #category : 'tests' }
@@ -179,9 +179,9 @@ TLBlocConnectorTriggerTest >> testTreeExplorerNodesHaveATrigger [
 	visualization generator: connector.
 	connector open: visualization inWindowSized: 800 @ 600 titled: 'Tree'.
 	connector view space settleForDuration: 2 seconds.
-	self assert: (connector view content children select: [ :child | child class = TLBlocNodeElement ]) isNotEmpty.
+	self denyEmpty: (connector view content children select: [ :child | child class = TLBlocNodeElement ]).
 	self assert:
-		((connector view content children select: [ :child | child class = TLBlocNodeElement ]) allSatisfy: [ :element | (element children select: [ :child | child class = TLBlocNodeElement ]) size = 1 ])
+		((connector view content children select: [ :child | child class = TLBlocNodeElement ]) allSatisfy: [ :element | (element children count: [ :child | child class = TLBlocNodeElement ]) = 1 ])
 ]
 
 { #category : 'tests' }
@@ -368,7 +368,7 @@ TLBlocConnectorTriggerTest >> testTriggerWhoseStyleHasALabelShowsIt [
 	self assert: trigger labelElement labelText equals: '+'
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> triggerElementOf: aNode [
 	"The element of the trigger of the first shape interaction of the node"
 
@@ -377,7 +377,7 @@ TLBlocConnectorTriggerTest >> triggerElementOf: aNode [
 	^ connector elementFromTLDrawable: (connector findTriggerFor: interaction forDrawable: aNode)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> triggerOf: aNode [
 
 	| interaction |

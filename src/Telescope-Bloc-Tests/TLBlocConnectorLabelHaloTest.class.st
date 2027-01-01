@@ -4,8 +4,9 @@ I test the halo of the labels: an outline of the letters, in the opposite of the
 Class {
 	#name : 'TLBlocConnectorLabelHaloTest',
 	#superclass : 'TLBlocConnectorTest',
-	#category : 'Telescope-Bloc-Tests',
-	#package : 'Telescope-Bloc-Tests'
+	#category : 'Telescope-Bloc-Tests-Connector',
+	#package : 'Telescope-Bloc-Tests',
+	#tag : 'Connector'
 }
 
 { #category : 'helpers' }
@@ -24,7 +25,7 @@ TLBlocConnectorLabelHaloTest >> lines [
 	^ (connector view content children select: [ :element | element class = TLBlocNodeElement ]) flatCollect: [ :node | node labelElement children ]
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelHaloTest >> open [
 
 	visualization styleSheet nodeLabel: #asString.
@@ -33,7 +34,7 @@ TLBlocConnectorLabelHaloTest >> open [
 	self settle
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelHaloTest >> settle [
 
 	connector view space settleForDuration: 1 seconds

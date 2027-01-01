@@ -46,14 +46,14 @@ TLBlocOrthogonalRouter >> directionOfState: aState [
 	^ aState - 1 \\ 4 + 1
 ]
 
-{ #category : 'routing' }
+{ #category : 'testing' }
 TLBlocOrthogonalRouter >> is: aPoint insideAnyOf: someRectangles [
 	"Strictly inside: the sides of an obstacle, which are the lines of the grid, are free"
 
 	^ someRectangles anySatisfy: [ :rectangle | aPoint x > rectangle left and: [ aPoint x < rectangle right and: [ aPoint y > rectangle top and: [ aPoint y < rectangle bottom ] ] ] ]
 ]
 
-{ #category : 'routing' }
+{ #category : 'testing' }
 TLBlocOrthogonalRouter >> is: aPoint onTheLineBetween: aFirstPoint and: aSecondPoint [
 
 	^ (aFirstPoint x = aPoint x and: [ aPoint x = aSecondPoint x ]) or: [ aFirstPoint y = aPoint y and: [ aPoint y = aSecondPoint y ] ]

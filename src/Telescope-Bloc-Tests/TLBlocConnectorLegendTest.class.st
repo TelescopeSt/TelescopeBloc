@@ -6,7 +6,7 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> evenOdd [
 
 	^ [ :entity |
@@ -15,7 +15,7 @@ TLBlocConnectorLegendTest >> evenOdd [
 			  ifFalse: [ 'odd' ] ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> evenOddColors [
 	"The nodes with an even entity are red, the others blue"
 
@@ -25,13 +25,13 @@ TLBlocConnectorLegendTest >> evenOddColors [
 				ifFalse: [ Color blue ] ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> labels [
 
 	^ self rows collect: #label as: Array
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> legendElement [
 
 	^ connector view space root children
@@ -39,7 +39,7 @@ TLBlocConnectorLegendTest >> legendElement [
 		  ifNone: [ nil ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> openWithNodes: aNumber [
 	"Opens the visualization, with the given number of nodes of the entities 1, 2... in a window of 500 by 400"
 
@@ -48,13 +48,13 @@ TLBlocConnectorLegendTest >> openWithNodes: aNumber [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> rowLabeled: aString [
 
 	^ self rows detect: [ :row | row label = aString ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLegendTest >> rows [
 
 	^ self legendElement

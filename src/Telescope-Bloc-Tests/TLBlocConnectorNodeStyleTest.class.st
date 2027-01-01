@@ -19,7 +19,7 @@ TLBlocConnectorNodeStyleTest >> backgroundColorOfEntity: anEntity [
 	^ (connector elementFromTLDrawable: node) background paint color
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorNodeStyleTest >> borderStyleOfNodeStyledWith: aLineStyle [
 
 	| node |
@@ -39,7 +39,7 @@ TLBlocConnectorNodeStyleTest >> colorsOfEntities: aCollection [
 	^ nodes collect: [ :node | (connector elementFromTLDrawable: node) background paint color ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorNodeStyleTest >> elementOfNodeStyledWith: aLineStyle [
 
 	| node |
@@ -50,7 +50,7 @@ TLBlocConnectorNodeStyleTest >> elementOfNodeStyledWith: aLineStyle [
 	^ connector elementFromTLDrawable: node
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorNodeStyleTest >> openNodesOfHeights: someHeights perLine: aNumber takingAllSpace: aBlock [
 	"A node for each height, the entities being 1, 2... The nodes for which the block answers true take all the space of their line. Answers the elements"
 

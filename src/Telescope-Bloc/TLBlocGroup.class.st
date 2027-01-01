@@ -81,16 +81,18 @@ TLBlocGroup >> encompassingRectangle [
 { #category : 'initialization' }
 TLBlocGroup >> initialize [
 
+	super initialize.
+
 	element := TLBlocGroupElement new
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocGroup >> isGroup [
 
 	^ true
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocGroup >> isNode [
 
 	^ false

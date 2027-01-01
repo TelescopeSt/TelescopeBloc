@@ -4,11 +4,12 @@ I tell a Telescope visualization of Bloc which node is under the mouse, so that 
 Class {
 	#name : 'TLBlocHoverHandler',
 	#superclass : 'TLBlocNavigationHandler',
-	#category : 'Telescope-Bloc',
-	#package : 'Telescope-Bloc'
+	#category : 'Telescope-Bloc-Navigation',
+	#package : 'Telescope-Bloc',
+	#tag : 'Navigation'
 }
 
-{ #category : 'accessing' }
+{ #category : 'api - accessing' }
 TLBlocHoverHandler >> eventsToHandle [
 
 	^ {

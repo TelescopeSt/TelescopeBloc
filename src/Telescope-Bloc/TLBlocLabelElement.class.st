@@ -82,14 +82,16 @@ TLBlocLabelElement >> ellipsize [
 	"Removes one visible character at a time from the line, until it fits, and marks the cut with three dots"
 
 	| line currentText visibleText |
-	self children isEmpty ifTrue: [ ^ self ].
+	self children ifEmpty: [ ^ self ].
 	line := self children first.
 	line extent x <= maximumWidth ifTrue: [ ^ self ].
 	currentText := line text asString.
 	visibleText := (currentText endsWith: '...')
 		               ifTrue: [ currentText allButLast: 3 ]
 		               ifFalse: [ currentText ].
-	visibleText ifEmpty: [ ^ self ] ifNotEmpty: [ line text: (self ropedTextOf: visibleText allButLast , '...') ]
+	visibleText
+		ifEmpty: [ ^ self ]
+		ifNotEmpty: [ line text: (self ropedTextOf: visibleText allButLast , '...') ]
 ]
 
 { #category : 'accessing' }
@@ -159,7 +161,7 @@ TLBlocLabelElement >> isCenteredOnNode [
 	^ placement horizontal = #center and: [ placement vertical = #center ]
 ]
 
-{ #category : 'placing' }
+{ #category : 'testing' }
 TLBlocLabelElement >> isInHeaderOfItsNode [
 
 	^ self parent headerLabel == self
@@ -190,7 +192,7 @@ TLBlocLabelElement >> lineElementWith: aString [
 	^ line
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocLabelElement >> looksLike: anotherLabel [
 	"Whether the other label shows the same text, in the same size and the same color: there is no need to replace one by the other"
 

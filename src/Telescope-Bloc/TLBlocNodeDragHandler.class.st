@@ -25,7 +25,7 @@ TLBlocNodeDragHandler >> draggedNode [
 		  ifFalse: [ nil ]
 ]
 
-{ #category : 'events' }
+{ #category : 'api - accessing' }
 TLBlocNodeDragHandler >> eventsToHandle [
 
 	^ {

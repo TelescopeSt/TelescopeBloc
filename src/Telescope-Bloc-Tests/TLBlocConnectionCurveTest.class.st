@@ -6,32 +6,32 @@ Class {
 	#tag : 'Connection'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> arcFrom: aSourceTopLeft to: aTargetTopLeft offset: anOffset [
 
 	^ TLBlocConnectionArc from: (self square: aSourceTopLeft) to: (self square: aTargetTopLeft) offset: anOffset
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> assertPoint: aPoint isCloseTo: anExpectedPoint [
 
 	self assert: (aPoint - anExpectedPoint) abs < (0.01 @ 0.01)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> assertTaxi: aTaxi avoids: aRectangle [
 	"No segment of the taxi enters the rectangle"
 
 	aTaxi points overlappingPairsDo: [ :from :to | self deny: (((from min: to) - 0.5 corner: (from max: to) + 0.5) intersects: aRectangle) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> assertTaxiHasOnlyRightAngles: aTaxi [
 
 	aTaxi points overlappingPairsDo: [ :from :to | self assert: (from x = to x or: [ from y = to y ]) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> circle: aTopLeft [
 	"A circle of 40 pixels of diameter"
 
@@ -40,7 +40,7 @@ TLBlocConnectionCurveTest >> circle: aTopLeft [
 	^ GEllipse center: center asGPoint vertex: (center + (20 @ 0)) asGPoint coVertex: (center - (0 @ 20)) asGPoint
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> gridOfNodesWithoutTheCorners [
 	"Three rows of three squares at 120 pixels from each other, without the first and the last"
 
@@ -51,7 +51,7 @@ TLBlocConnectionCurveTest >> gridOfNodesWithoutTheCorners [
 			  squares last }
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> lengthAlong: somePoints upTo: aPoint [
 	"The length of the line from its first point to the point, which is on it"
 
@@ -63,32 +63,32 @@ TLBlocConnectionCurveTest >> lengthAlong: somePoints upTo: aPoint [
 	^ walked
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> loopAround: aTopLeft offset: anOffset [
 
 	^ TLBlocConnectionLoop around: (self square: aTopLeft) offset: anOffset
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> square: aTopLeft [
 	"A square of 40 pixels"
 
 	^ GRectangle origin: aTopLeft corner: aTopLeft + (40 @ 40)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> taxiAcrossTheGrid [
 
 	^ self taxiFrom: 0 @ 0 to: 240 @ 240 avoiding: self gridOfNodesWithoutTheCorners
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> taxiFrom: aSourceTopLeft to: aTargetTopLeft [
 
 	^ TLBlocConnectionTaxi from: (self square: aSourceTopLeft) to: (self square: aTargetTopLeft)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectionCurveTest >> taxiFrom: aSourceTopLeft to: aTargetTopLeft avoiding: someRectangles [
 
 	^ TLBlocConnectionTaxi
@@ -234,7 +234,7 @@ TLBlocConnectionCurveTest >> testLoopOffsetTurnsTheLoopAroundTheNode [
 	| first second |
 	first := self loopAround: 100 @ 100 offset: 0.
 	second := self loopAround: 100 @ 100 offset: 20.
-	self deny: (first control closeTo: second control).
+	self deny: first control closeTo: second control.
 	self assert: second control x > first control x
 ]
 

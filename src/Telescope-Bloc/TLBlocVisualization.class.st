@@ -103,7 +103,7 @@ TLBlocVisualization >> content [
 	^ content
 ]
 
-{ #category : 'navigation' }
+{ #category : 'testing' }
 TLBlocVisualization >> contentFitsInACompositionLayer [
 	"Whether the content in the window is at most twice as big as the window on each side, so that a layer of it does not take too much memory"
 
@@ -142,7 +142,7 @@ TLBlocVisualization >> dropTargetOf: aNodeElement at: aPoint [
 	^ found
 ]
 
-{ #category : 'dragging' }
+{ #category : 'testing' }
 TLBlocVisualization >> element: anElement isInside: anAncestor [
 
 	| current |
@@ -153,7 +153,7 @@ TLBlocVisualization >> element: anElement isInside: anAncestor [
 	^ false
 ]
 
-{ #category : 'dragging' }
+{ #category : 'testing' }
 TLBlocVisualization >> element: anElement isRelatedTo: anotherElement [
 	"Whether they are the same, or one is inside of the other"
 
@@ -363,7 +363,7 @@ TLBlocVisualization >> installNavigationHandlers [
 	self installGrid
 ]
 
-{ #category : 'zoom' }
+{ #category : 'testing' }
 TLBlocVisualization >> isZooming [
 	"The zoom is moving to its target"
 
