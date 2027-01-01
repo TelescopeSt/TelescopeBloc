@@ -1185,7 +1185,7 @@ TLBlocConnector >> updateOutdatedConnections [
 	"The user moved a node, and its children with it, but a node can also move without the user touching it, for example a composite node which fits its children once a label is measured: the connections which do not join their nodes as they are anymore are made again (see #routeOutdatedConnections). A drag asks for it at each move of the mouse. No connection was added or removed: the parallel ones are not spread again"
 
 	self routeOutdatedConnections.
-	self watchTheObstaclesOfTheConnections
+	self updateConnectionRoutesWhenTheLayoutsAreSettled
 ]
 
 { #category : 'updating' }
