@@ -82,14 +82,16 @@ TLBlocLabelElement >> ellipsize [
 	"Removes one visible character at a time from the line, until it fits, and marks the cut with three dots"
 
 	| line currentText visibleText |
-	self children isEmpty ifTrue: [ ^ self ].
+	self children ifEmpty: [ ^ self ].
 	line := self children first.
 	line extent x <= maximumWidth ifTrue: [ ^ self ].
 	currentText := line text asString.
 	visibleText := (currentText endsWith: '...')
 		               ifTrue: [ currentText allButLast: 3 ]
 		               ifFalse: [ currentText ].
-	visibleText ifEmpty: [ ^ self ] ifNotEmpty: [ line text: (self ropedTextOf: visibleText allButLast , '...') ]
+	visibleText
+		ifEmpty: [ ^ self ]
+		ifNotEmpty: [ line text: (self ropedTextOf: visibleText allButLast , '...') ]
 ]
 
 { #category : 'accessing' }

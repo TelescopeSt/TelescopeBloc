@@ -140,7 +140,7 @@ TLBlocConnectorToolbarTest >> testLeavingAButtonHidesItsTooltip [
 { #category : 'tests' }
 TLBlocConnectorToolbarTest >> testOtherButtonsAreNotToggles [
 
-	#( 'Fit' '+' '-' 'PNG' 'SVG' ) do: [ :label | self assert: (self toolbar buttonLabeled: label) isToggle not ]
+	#( 'Fit' '+' '-' 'PNG' 'SVG' ) do: [ :label | self deny: (self toolbar buttonLabeled: label) isToggle ]
 ]
 
 { #category : 'tests' }

@@ -374,6 +374,7 @@ TLBlocConnector >> createLegendFrom: legendItems [
 TLBlocConnector >> createMenuFor: aTLDrawable [
 	"The menu of a drawable opens at the mouse when its element is clicked with the secondary button. The position of the event is the one in the window, where the menu is placed. The press is for the innermost node under the pointer. Telescope fills the menu with the entries of the menu interactions of the drawable. A drawable which has a right click interaction does that instead: its menu only reminds that the right click does something"
 
+	<ignoreChanelCleaners: #( ChanelRemoveUnecesaryNotCleaner )>
 	| menu element |
 	menu := TLBlocMenu new.
 	menu theme: self theme.

@@ -182,7 +182,7 @@ TLBlocNodeElement >> fitToChildren [
 	| rectangle padding target |
 	childrenGroup ifNil: [ ^ self ].
 	fittedHeaderExtent := self headerExtent.
-	childrenGroup isEmpty ifTrue: [
+	childrenGroup ifEmpty: [
 			self resizeTo: ownDimension.
 			^ self updateCorners ].
 	rectangle := childrenGroup localRectangle.
@@ -225,7 +225,7 @@ TLBlocNodeElement >> fractionOf: aSide [
 TLBlocNodeElement >> hasRoundedCorners [
 	"A composite node whose children are shown has rounded corners when it is a rectangle: it reads as a container. A collapsed one looks like the other nodes, and the other shapes keep theirs"
 
-	^ shape = TLRectangle and: [ childrenGroup isNotNil and: [ childrenGroup isEmpty not ] ]
+	^ shape = TLRectangle and: [ childrenGroup isNotNil and: [ childrenGroup isNotEmpty ] ]
 ]
 
 { #category : 'children' }

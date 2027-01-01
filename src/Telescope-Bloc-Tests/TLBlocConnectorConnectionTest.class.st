@@ -338,7 +338,7 @@ TLBlocConnectorConnectionTest >> testConnectionStyleDemoGeneratesAConnectionForE
 	visualization := TLDemos exampleConnectionStyle.
 	visualization generator: connector.
 	visualization generateWith: connector.
-	count := (connector view content children select: [ :each | each class == TLBlocNodeConnection ]) size.
+	count := connector view content children count: [ :each | each class == TLBlocNodeConnection ].
 	self assert: count equals: TLSimpleShape allSubclasses size + 1
 ]
 
@@ -349,7 +349,7 @@ TLBlocConnectorConnectionTest >> testConnectionStyleDemoSegmentsConnectionHasBen
 	| segments |
 	self openDemo: TLDemos exampleConnectionStyle.
 	segments := connector connections detect: [ :connection | connection geometry class = BlPolylineGeometry ].
-	self assert: (segments route points collect: #y) asSet size > 1
+	self assert: (segments route points collect: #y as: Set) size > 1
 ]
 
 { #category : 'tests' }
@@ -889,8 +889,8 @@ TLBlocConnectorConnectionTest >> testSimpleConnectionsDemoSegmentsConnectionHasB
 	| segments |
 	self openDemo: TLDemos exampleSimpleConnections.
 	segments := connector connections detect: [ :connection | connection geometry class = BlPolylineGeometry ].
-	self assert: (segments route points collect: #y) asSet size > 1.
-	self assert: (segments route points collect: #x) asSet size > 1
+	self assert: (segments route points collect: #y as: Set) size > 1.
+	self assert: (segments route points collect: #x as: Set) size > 1
 ]
 
 { #category : 'tests - curves' }

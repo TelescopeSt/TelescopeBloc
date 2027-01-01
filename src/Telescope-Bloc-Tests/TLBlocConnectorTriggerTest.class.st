@@ -181,7 +181,7 @@ TLBlocConnectorTriggerTest >> testTreeExplorerNodesHaveATrigger [
 	connector view space settleForDuration: 2 seconds.
 	self assert: (connector view content children select: [ :child | child class = TLBlocNodeElement ]) isNotEmpty.
 	self assert:
-		((connector view content children select: [ :child | child class = TLBlocNodeElement ]) allSatisfy: [ :element | (element children select: [ :child | child class = TLBlocNodeElement ]) size = 1 ])
+		((connector view content children select: [ :child | child class = TLBlocNodeElement ]) allSatisfy: [ :element | (element children count: [ :child | child class = TLBlocNodeElement ]) = 1 ])
 ]
 
 { #category : 'tests' }
