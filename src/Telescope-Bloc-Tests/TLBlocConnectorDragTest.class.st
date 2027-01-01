@@ -191,9 +191,9 @@ TLBlocConnectorDragTest >> testDraggingANodeJoinsAgainTheConnectionsOfTheNodesWh
 TLBlocConnectorDragTest >> testDraggingANodeJoinsAgainTheConnectionsWhichGoAroundTheNodes [
 	"A connection with segments goes around the nodes in its way, and the node which moves may be in it"
 
-	| nodes joinedToTheNode other routeBefore |
+	| nodes other routeBefore |
 	nodes := visualization allNodes.
-	joinedToTheNode := nodes first connectTo: nodes second.
+	nodes first connectTo: nodes second.
 	other := nodes second connectTo: nodes last.
 	other styleSheet curveStyle: TLSegmentsCurve.
 	visualization update.

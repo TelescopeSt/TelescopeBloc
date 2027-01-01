@@ -9,7 +9,7 @@ Class {
 { #category : 'tests' }
 TLDemoCatalogueTest >> testDemosCanBeSortedByTheirDisplayName [
 
-	| sorted names |
+	| sorted |
 	sorted := TLDemoCatalogue sortedByDisplayName: { #exampleZebra. #exampleApple. #exampleMango }.
 	self assert: sorted asArray equals: #( #exampleApple #exampleMango #exampleZebra )
 ]

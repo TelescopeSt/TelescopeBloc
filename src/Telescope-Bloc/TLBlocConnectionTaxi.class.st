@@ -175,7 +175,7 @@ TLBlocConnectionTaxi >> middleDirection [
 TLBlocConnectionTaxi >> middlePoint [
 	"The middle of the middle segment of a line with four points, which is the one between the two turns, and the point which is half way along the line when it has more"
 
-	| segment half walked |
+	| half walked |
 	points size = 4 ifTrue: [ ^ points second + points third / 2 ].
 	half := self length / 2.
 	walked := 0.

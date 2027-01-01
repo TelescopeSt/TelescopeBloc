@@ -355,7 +355,7 @@ TLBlocConnectorCompositeTest >> testCompositesCanBeNested [
 { #category : 'tests' }
 TLBlocConnectorCompositeTest >> testConnectionBetweenChildrenJoinsThemInsideTheComposite [
 
-	| composite connection |
+	| connection |
 	self openWithComposite: 6 expanded: true.
 	(self nodeOfEntity: 2) connectTo: (self nodeOfEntity: 3).
 	visualization update.
