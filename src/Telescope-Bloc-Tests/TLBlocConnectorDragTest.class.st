@@ -170,6 +170,40 @@ TLBlocConnectorDragTest >> testDraggingANodeDoesNotPanTheVisualization [
 ]
 
 { #category : 'tests' }
+TLBlocConnectorDragTest >> testDraggingANodeJoinsAgainTheConnectionsOfTheNodesWhichMovedMeanwhile [
+	"Something else than the drag moves a node, for example a composite node which fits its children once a label is measured: its connections must not stay where the node was"
+
+	| nodes connection lastElement routeFollowingTheNodes |
+	nodes := visualization allNodes.
+	connection := nodes second connectTo: nodes last.
+	visualization update.
+	self settle.
+	lastElement := connector elementFromTLDrawable: nodes last.
+	lastElement placeAt: lastElement placement + (0 @ 50).
+	self settle.
+	self drag: self nodeElement by: 0 @ 10.
+	routeFollowingTheNodes := (connector elementFromTLDrawable: connection) route points.
+	connector updateConnectionRoutes.
+	self assert: (connector elementFromTLDrawable: connection) route points equals: routeFollowingTheNodes
+]
+
+{ #category : 'tests' }
+TLBlocConnectorDragTest >> testDraggingANodeJoinsAgainTheConnectionsWhichGoAroundTheNodes [
+	"A connection with segments goes around the nodes in its way, and the node which moves may be in it"
+
+	| nodes joinedToTheNode other routeBefore |
+	nodes := visualization allNodes.
+	joinedToTheNode := nodes first connectTo: nodes second.
+	other := nodes second connectTo: nodes last.
+	other styleSheet curveStyle: TLSegmentsCurve.
+	visualization update.
+	self settle.
+	routeBefore := (connector elementFromTLDrawable: other) route.
+	self drag: self nodeElement by: 0 @ 80.
+	self deny: (connector elementFromTLDrawable: other) route == routeBefore
+]
+
+{ #category : 'tests' }
 TLBlocConnectorDragTest >> testDraggingANodeMovesIt [
 
 	| node before |
@@ -177,6 +211,24 @@ TLBlocConnectorDragTest >> testDraggingANodeMovesIt [
 	before := node measuredBounds position.
 	self drag: node by: 60 @ 40.
 	self assert: node measuredBounds position equals: before + (60 @ 40)
+]
+
+{ #category : 'tests' }
+TLBlocConnectorDragTest >> testDraggingANodeOnlyJoinsAgainTheConnectionsOfThatNode [
+	"The other connections cannot change, and a drag asks for an update at each move of the mouse"
+
+	| nodes joinedToTheNode other routesBefore |
+	nodes := visualization allNodes.
+	joinedToTheNode := nodes first connectTo: nodes second.
+	other := nodes second connectTo: nodes last.
+	visualization update.
+	self settle.
+	routesBefore := {
+		                joinedToTheNode.
+		                other } collect: [ :connection | (connector elementFromTLDrawable: connection) route ].
+	self drag: self nodeElement by: 0 @ 80.
+	self deny: (connector elementFromTLDrawable: joinedToTheNode) route == routesBefore first.
+	self assert: (connector elementFromTLDrawable: other) route identicalTo: routesBefore last
 ]
 
 { #category : 'tests' }
@@ -393,6 +445,22 @@ TLBlocConnectorDragTest >> testNodeKnowsItWasDragged [
 ]
 
 { #category : 'tests' }
+TLBlocConnectorDragTest >> testNodesAreUnderTheMouseAgainOnceTheDragIsOver [
+
+	| root dragged other |
+	connector view panBy: 0 @ 100.
+	self settle.
+	root := connector view space root.
+	dragged := self nodeElement.
+	other := connector elementFromTLDrawable: visualization allNodes last.
+	self pressAt: 5 @ 5 on: dragged.
+	self moveTo: 40 @ 40 on: root.
+	self releaseAt: 40 @ 40 on: root.
+	self settle.
+	self assert: (root findMouseEventTargetAt: other boundsInSpace center) identicalTo: other
+]
+
+{ #category : 'tests' }
 TLBlocConnectorDragTest >> testOnlyTheNodeUnderThePointerReceivesTheDrop [
 
 	| drops |
@@ -410,6 +478,28 @@ TLBlocConnectorDragTest >> testOtherNodesDoNotMove [
 	before := other measuredBounds position.
 	self drag: self nodeElement by: 60 @ 40.
 	self assert: other measuredBounds position equals: before
+]
+
+{ #category : 'tests' }
+TLBlocConnectorDragTest >> testOtherNodesStayInTheWindowWhenANodeIsDraggedBeyondTheTopLeftOfTheContent [
+	"The node becomes the top left corner of the content, which the visualization is anchored to: the panning compensates"
+
+	| other before |
+	other := connector elementFromTLDrawable: visualization allNodes first.
+	before := other boundsInSpace origin.
+	self drag: (connector elementFromTLDrawable: visualization allNodes last) by: -300 @ -200.
+	self assert: (other boundsInSpace origin - before) abs < (0.01 @ 0.01)
+]
+
+{ #category : 'tests' }
+TLBlocConnectorDragTest >> testOtherNodesStayInTheWindowWhenTheTopLeftNodeIsDraggedAway [
+	"The corner of the content is then another node: the panning compensates"
+
+	| other before |
+	other := connector elementFromTLDrawable: visualization allNodes last.
+	before := other boundsInSpace origin.
+	self drag: self nodeElement by: 200 @ 150.
+	self assert: (other boundsInSpace origin - before) abs < (0.01 @ 0.01)
 ]
 
 { #category : 'tests' }
@@ -461,4 +551,19 @@ TLBlocConnectorDragTest >> testSecondaryButtonDoesNotDragTheNode [
 	self moveTo: 65 @ 45 on: root.
 	self settle.
 	self assert: node measuredBounds position equals: before
+]
+
+{ #category : 'tests' }
+TLBlocConnectorDragTest >> testTheDraggedNodeIsUnderTheMouseWhileItIsDragged [
+	"The nodes it passes over are not entered and left, which would run their mouse over interactions at each move, and the element under the mouse is not looked for among all the nodes"
+
+	| root dragged other |
+	connector view panBy: 0 @ 100.
+	self settle.
+	root := connector view space root.
+	dragged := self nodeElement.
+	other := connector elementFromTLDrawable: visualization allNodes last.
+	self pressAt: 5 @ 5 on: dragged.
+	self moveTo: 40 @ 40 on: root.
+	self assert: (root findMouseEventTargetAt: other boundsInSpace center) identicalTo: dragged
 ]

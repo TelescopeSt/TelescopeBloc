@@ -1,5 +1,5 @@
 "
-I let the user drag the nodes of a Telescope visualization of Bloc with the mouse: I am installed on the root of the window, and when the primary mouse button is pressed on a node or on its label and the mouse goes further than a few pixels, I move the node by the same distance, divided by the zoom of the visualization. A press on the background is for the pan handler. The node knows it was dragged, so that the click which ends the drag does not execute its click interactions. The place of a dragged node is not kept: a layout which is applied again puts it back. When a dragged node is dropped it receives a TLBlocNodeMovedEvent. The node under the pointer is told that a node was dropped on it with a TLBlocNodeDropEvent.
+I let the user drag the nodes of a Telescope visualization of Bloc with the mouse: I am installed on the root of the window, and when the primary mouse button is pressed on a node or on its label and the mouse goes further than a few pixels, I move the node by the same distance, divided by the zoom of the visualization. The node shows a move cursor until it is dropped. A press on the background is for the pan handler. The node knows it was dragged, so that the click which ends the drag does not execute its click interactions. The place of a dragged node is not kept: a layout which is applied again puts it back. When a dragged node is dropped it receives a TLBlocNodeMovedEvent. The node under the pointer is told that a node was dropped on it with a TLBlocNodeDropEvent.
 "
 Class {
 	#name : 'TLBlocNodeDragHandler',
@@ -8,12 +8,22 @@ Class {
 		'node',
 		'lastPosition',
 		'pendingMove',
-		'dragging'
+		'dragging',
+		'cursorBeforeDrag'
 	],
 	#category : 'Telescope-Bloc-Navigation',
 	#package : 'Telescope-Bloc',
 	#tag : 'Navigation'
 }
+
+{ #category : 'accessing' }
+TLBlocNodeDragHandler >> draggedNode [
+	"The element of the node which the user is dragging, or nil: a press on a node is not a drag until the mouse went far enough"
+
+	^ (node isNotNil and: [ dragging ])
+		  ifTrue: [ node ]
+		  ifFalse: [ nil ]
+]
 
 { #category : 'events' }
 TLBlocNodeDragHandler >> eventsToHandle [
@@ -22,6 +32,13 @@ TLBlocNodeDragHandler >> eventsToHandle [
 		  BlMouseDownEvent.
 		  BlMouseMoveEvent.
 		  BlMouseUpEvent }
+]
+
+{ #category : 'initialization' }
+TLBlocNodeDragHandler >> initialize [
+
+	super initialize.
+	dragging := false
 ]
 
 { #category : 'events' }
@@ -44,12 +61,16 @@ TLBlocNodeDragHandler >> mouseMoveEvent: anEvent [
 	node ifNil: [ ^ self ].
 	pendingMove := pendingMove + (anEvent position - lastPosition).
 	lastPosition := anEvent position.
-	dragging ifFalse: [ dragging := pendingMove r >= self threshold ].
-	dragging ifFalse: [ ^ self ].
+	dragging ifFalse: [
+			pendingMove r < self threshold ifTrue: [ ^ self ].
+			self startDragging ].
+
 	node wasDragged: true.
-	visualization keepPositionWhile: [ node placeAt: node placement + (pendingMove / visualization zoom) ].
+	visualization keepPositionWhileMoving: node with: [
+			node placeAt: node placement + (pendingMove / visualization zoom).
+			node fitParentCompositesToTheirChildren ].
 	pendingMove := 0 @ 0.
-	visualization nodesMoved
+	visualization nodesMoved: node
 ]
 
 { #category : 'events' }
@@ -57,7 +78,8 @@ TLBlocNodeDragHandler >> mouseUpEvent: anEvent [
 	"The node was dropped when it was dragged: it is told where, for the moved interactions of Telescope, and the node under the pointer is told which node was dropped on it, for its drop interactions"
 
 	| target |
-	(node isNotNil and: [ dragging == true ]) ifTrue: [
+	(node isNotNil and: [ dragging ]) ifTrue: [
+			node mouseCursor: cursorBeforeDrag.
 			node dispatchEvent: (TLBlocNodeMovedEvent new
 					 position: node placement + (node dimension / 2);
 					 yourself).
@@ -77,6 +99,15 @@ TLBlocNodeDragHandler >> nodeElementOf: anElement [
 	current := anElement.
 	[ current isNil or: [ current class = TLBlocNodeElement ] ] whileFalse: [ current := current parent ].
 	^ (current isNotNil and: [ current isTrigger ]) ifFalse: [ current ]
+]
+
+{ #category : 'private' }
+TLBlocNodeDragHandler >> startDragging [
+	"The node shows a move cursor until it is dropped"
+
+	dragging := true.
+	cursorBeforeDrag := node mouseCursor.
+	node mouseCursor: Cursor move
 ]
 
 { #category : 'private' }

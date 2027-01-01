@@ -24,6 +24,13 @@ TLBlocConnectorNavigationTest >> moveTo: aPoint on: anElement [
 			 yourself)
 ]
 
+{ #category : 'helpers' }
+TLBlocConnectorNavigationTest >> originOfTheView [
+	"Where the point 0 @ 0 of the visualization is in the window: the panning and the zoom move it"
+
+	^ connector view localPointToGlobal: 0 @ 0
+]
+
 { #category : 'events' }
 TLBlocConnectorNavigationTest >> pressAt: aPoint on: anElement [
 	"fireEvent: sends the event up to the root of the window like a real mouse, dispatchEvent: would stop at the element. The position is the one in the window, as Bloc gives it. The screen position is the one on the desktop, which is not the same, for example on a display with a scale"
@@ -84,4 +91,26 @@ TLBlocConnectorNavigationTest >> setUp [
 { #category : 'running' }
 TLBlocConnectorNavigationTest >> settle [
 	connector view space settleForDuration: 1 seconds
+]
+
+{ #category : 'tests' }
+TLBlocConnectorNavigationTest >> testZoomInIsSmooth [
+
+	| zoom |
+	zoom := connector view zoom.
+	connector view zoomIn.
+	self assert: connector view zoom equals: zoom.
+	self settle.
+	self assert: (connector view zoom - (zoom * 1.25)) abs < 0.0001
+]
+
+{ #category : 'tests' }
+TLBlocConnectorNavigationTest >> testZoomOutIsSmooth [
+
+	| zoom |
+	zoom := connector view zoom.
+	connector view zoomOut.
+	self assert: connector view zoom equals: zoom.
+	self settle.
+	self assert: (connector view zoom - (zoom / 1.25)) abs < 0.0001
 ]

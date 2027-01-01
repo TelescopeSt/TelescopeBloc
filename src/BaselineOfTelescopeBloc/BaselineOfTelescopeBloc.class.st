@@ -36,7 +36,7 @@ BaselineOfTelescopeBloc >> baseline: spec [
 BaselineOfTelescopeBloc >> bloc: spec [
 	"The stable Bloc: the releases of the version 3, which are tagged v3.x.x"
 
-	spec baseline: 'Bloc' with: [ spec repository: 'github://pharo-graphics/Bloc:v3.0.0/src' ]
+	spec baseline: 'Bloc' with: [ spec repository: 'github://pharo-graphics/Bloc:v3.3.0/src' ]
 ]
 
 { #category : 'dependencies' }

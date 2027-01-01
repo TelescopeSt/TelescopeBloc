@@ -4,6 +4,8 @@ I am the Bloc element of a connection between two nodes of a Telescope visualiza
 Class {
 	#name : 'TLBlocNodeConnection',
 	#superclass : 'BlElement',
+	#traits : 'TTLBlocEasedColors',
+	#classTraits : 'TTLBlocEasedColors classTrait',
 	#instVars : [
 		'fromNode',
 		'toNode',
@@ -18,7 +20,8 @@ Class {
 		'lineWidth',
 		'curveStyle',
 		'parallelOffset',
-		'arrows'
+		'arrows',
+		'placesWhenJoined'
 	],
 	#category : 'Telescope-Bloc-Elements',
 	#package : 'Telescope-Bloc',
@@ -32,6 +35,15 @@ TLBlocNodeConnection class >> from: aSourceElement to: aTargetElement [
 	^ self new
 		  fromNode: aSourceElement toNode: aTargetElement;
 		  yourself
+]
+
+{ #category : 'colors' }
+TLBlocNodeConnection >> applyColors: someColors [
+	"The line and the head"
+
+	self border: (self border copyWithPaint: someColors first).
+	headColor := someColors second.
+	head ifNotNil: [ :element | element background: headColor ]
 ]
 
 { #category : 'arrows' }
@@ -91,10 +103,11 @@ TLBlocNodeConnection >> createLabelFrom: aStyleSheet [
 
 { #category : 'updating' }
 TLBlocNodeConnection >> customizeFromConnection: aTLConnection [
-	"The color, the width, the line style and the curve style of the style sheet of the connection are the ones of the line, solid by default. The head is the shape of the head substyle, a triangle when it has none, with the color of the line unless the head has its own. The arrows at the start and at the middle are the shapes of the substyles base, middle and middleReversed, when they have one. The label is a text at the middle of the line. It can be called again when an interaction changed the style: the previous label is removed, and #update draws the line, the head and the arrows again"
+	"The color, the width, the line style and the curve style of the style sheet of the connection are the ones of the line, solid by default. The head is the shape of the head substyle, a triangle when it has none, with the color of the line unless the head has its own. The arrows at the start and at the middle are the shapes of the substyles base, middle and middleReversed, when they have one. The label is a text at the middle of the line. It can be called again when an interaction changed the style: the previous label is removed, and #update draws the line, the head and the arrows again. The connection does not join its nodes as its new style says yet: it has to be made again (see #isJoiningTheNodesWhereTheyAre)"
 
 	| styleSheet headStyle |
 	styleSheet := aTLConnection effectiveStyleSheet.
+	placesWhenJoined := nil.
 	label ifNotNil: [ :previous | previous removeFromParent ].
 	label := nil.
 	arrows do: [ :arrow | self removeElementOf: arrow ].
@@ -112,6 +125,9 @@ TLBlocNodeConnection >> customizeFromConnection: aTLConnection [
 		             ifTrue: [ headStyle color ]
 		             ifFalse: [ styleSheet color ].
 	arrows := TLBlocConnectionArrow arrowsFrom: styleSheet lineColor: styleSheet color.
+	self showColors: {
+			styleSheet color.
+			headColor }.
 	(styleSheet attributes includesKey: #connectionLabel) ifTrue: [ self createLabelFrom: styleSheet ]
 ]
 
@@ -198,6 +214,13 @@ TLBlocNodeConnection >> initialize [
 	self clipChildren: false
 ]
 
+{ #category : 'updating' }
+TLBlocNodeConnection >> isJoiningTheNodesWhereTheyAre [
+	"Whether the nodes are where they were when I joined them: false if I never did, or if something moved or resized a node since, for example a composite node which fits its children"
+
+	^ self parent isNotNil and: [ placesWhenJoined = self placesOfTheNodes ]
+]
+
 { #category : 'accessing' }
 TLBlocNodeConnection >> label [
 	"The text element of the label of the connection, or nil when the connection has no label"
@@ -262,9 +285,11 @@ TLBlocNodeConnection >> parallelOffset [
 
 { #category : 'accessing' }
 TLBlocNodeConnection >> parallelOffset: aNumber [
-	"The distance which spreads the connections between the same two nodes, to the left of the direction of this connection when it is positive. A Bezier curve is an arc when it is not 0"
+	"The distance which spreads the connections between the same two nodes, to the left of the direction of this connection when it is positive. A Bezier curve is an arc when it is not 0. A new offset means a new route: the connection has to be made again (see #isJoiningTheNodesWhereTheyAre)"
 
-	parallelOffset := aNumber
+	parallelOffset = aNumber ifTrue: [ ^ self ].
+	parallelOffset := aNumber.
+	placesWhenJoined := nil
 ]
 
 { #category : 'layout' }
@@ -289,6 +314,19 @@ TLBlocNodeConnection >> placeSegment [
 	self position: topLeft.
 	self extent: ((self bottomRightOf: segment points) - topLeft max: 1 @ 1).
 	self placeLinesRelativeTo: topLeft
+]
+
+{ #category : 'updating' }
+TLBlocNodeConnection >> placesOfTheNodes [
+	"Where the nodes are in the view, how big they are and their outlines, where the line meets them: what the route depends on, with the style of the connection and its parallel offset"
+
+	^ {
+		  (fromNode topLeftRelativeTo: self parent).
+		  fromNode dimension.
+		  fromNode outline.
+		  (toNode topLeftRelativeTo: self parent).
+		  toNode dimension.
+		  toNode outline }
 ]
 
 { #category : 'updating' }
@@ -376,6 +414,7 @@ TLBlocNodeConnection >> updateAvoiding: someRectangles [
 					           to: (toNode outlineRelativeTo: view)
 					           offset: parallelOffset
 					           obstacles: someRectangles ].
+	placesWhenJoined := self placesOfTheNodes.
 	self placeSegment.
 	self updateHead.
 	self updateArrows.

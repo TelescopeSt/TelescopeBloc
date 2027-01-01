@@ -1,12 +1,13 @@
 "
-I am the toolbar of a visualization in a window, with a button to fit the visualization into the window, to zoom in, to zoom out, and to export it as a PNG or as a SVG. The visualization puts me in the root of its window, not in itself, so that the zoom and the panning do not move me, and I stay at the top right corner of the window, even when it is resized. The export buttons ask for the file in a dialog, in another process so that the window does not freeze.
+I am the toolbar of a visualization in a window, with a button to fit the visualization into the window, to zoom in, to zoom out, and to export it as a PNG or as a SVG. The fit and the zoom of my buttons are short animations (TLBlocVisualization>>#fitIntoWindowSmoothly, #zoomIn, #zoomOut). The visualization puts me in the root of its window, not in itself, so that the zoom and the panning do not move me, and I stay at the top right corner of the window, even when it is resized. The export buttons ask for the file in a dialog, in another process so that the window does not freeze.
 "
 Class {
 	#name : 'TLBlocToolbar',
 	#superclass : 'BlElement',
 	#instVars : [
 		'resizeHandler',
-		'window'
+		'window',
+		'theme'
 	],
 	#category : 'Telescope-Bloc-Elements',
 	#package : 'Telescope-Bloc',
@@ -19,7 +20,8 @@ TLBlocToolbar class >> for: aVisualization [
 
 	| toolbar |
 	toolbar := self new.
-	(toolbar addButton: 'Fit' action: [ aVisualization fitIntoWindow ]) tooltip: 'Fit' , String cr , 'Scales and centers the visualization to fill the window'.
+	toolbar theme: aVisualization theme.
+	(toolbar addButton: 'Fit' action: [ aVisualization fitIntoWindowSmoothly ]) tooltip: 'Fit' , String cr , 'Scales and centers the visualization to fill the window'.
 	(toolbar addToggleButton: 'Auto' action: [ :isOn | aVisualization autoFitOnLayout: isOn ])
 		isOn: aVisualization autoFitOnLayout;
 		tooltip: 'Auto fit' , String cr , 'On: the visualization fits the window each time its layout is updated' , String cr , 'Off: it stays where it is, even when its layout is updated'.
@@ -40,6 +42,7 @@ TLBlocToolbar >> addButton: aString action: aBlock [
 
 	| button |
 	button := TLBlocToolbarButton label: aString action: aBlock.
+	button theme: self theme.
 	self addChild: button.
 	^ button
 ]
@@ -50,8 +53,17 @@ TLBlocToolbar >> addToggleButton: aString action: aBlock [
 
 	| button |
 	button := TLBlocToolbarToggleButton label: aString action: aBlock.
+	button theme: self theme.
 	self addChild: button.
 	^ button
+]
+
+{ #category : 'theme' }
+TLBlocToolbar >> applyTheme [
+
+	self
+		background: self theme panelColor;
+		border: (BlBorder paint: self theme panelBorderColor width: 1)
 ]
 
 { #category : 'export' }
@@ -88,11 +100,10 @@ TLBlocToolbar >> initialize [
 				layoutConstraints vertical fitContent ];
 		padding: (BlInsets all: 2);
 		geometry: (BlRoundedRectangleGeometry cornerRadius: 6);
-		background: (Color white alpha: 0.85);
-		border: (BlBorder paint: Color lightGray width: 1);
 		addEventHandlerOn: BlElementLayoutComputedEvent do: [ :event | self placeInWindow ];
 		addEventHandlerOn: BlElementAddedToSceneGraphEvent do: [ :event | self installInWindow ];
-		addEventHandlerOn: BlElementRemovedFromSceneGraphEvent do: [ :event | self uninstallFromWindow ]
+		addEventHandlerOn: BlElementRemovedFromSceneGraphEvent do: [ :event | self uninstallFromWindow ].
+	self applyTheme
 ]
 
 { #category : 'layout' }
@@ -111,6 +122,22 @@ TLBlocToolbar >> placeInWindow [
 	self parent ifNil: [ ^ self ].
 	position := self parent extent x - self extent x - self windowMargin @ self windowMargin.
 	self measuredBounds position = position ifFalse: [ self position: position ]
+]
+
+{ #category : 'theme' }
+TLBlocToolbar >> theme [
+	"The theme which gives my colors: the default one unless I was given another one"
+
+	^ theme ifNil: [ theme := TLBlocTheme default ]
+]
+
+{ #category : 'theme' }
+TLBlocToolbar >> theme: aTheme [
+	"Given before the buttons are added: they have the same theme"
+
+	theme := aTheme.
+	self applyTheme.
+	self buttons do: [ :button | button theme: aTheme ]
 ]
 
 { #category : 'layout' }
