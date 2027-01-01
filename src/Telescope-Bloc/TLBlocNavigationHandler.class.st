@@ -13,6 +13,12 @@ Class {
 	#tag : 'Navigation'
 }
 
+{ #category : 'testing' }
+TLBlocNavigationHandler class >> isAbstract [
+
+	^ self == TLBlocNavigationHandler
+]
+
 { #category : 'instance creation' }
 TLBlocNavigationHandler class >> on: aVisualization [
 
