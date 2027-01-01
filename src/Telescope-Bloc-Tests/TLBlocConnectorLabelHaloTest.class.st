@@ -24,7 +24,7 @@ TLBlocConnectorLabelHaloTest >> lines [
 	^ (connector view content children select: [ :element | element class = TLBlocNodeElement ]) flatCollect: [ :node | node labelElement children ]
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelHaloTest >> open [
 
 	visualization styleSheet nodeLabel: #asString.
@@ -33,7 +33,7 @@ TLBlocConnectorLabelHaloTest >> open [
 	self settle
 ]
 
-{ #category : 'running' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelHaloTest >> settle [
 
 	connector view space settleForDuration: 1 seconds

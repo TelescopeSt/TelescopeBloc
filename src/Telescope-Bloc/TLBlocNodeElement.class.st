@@ -273,7 +273,7 @@ TLBlocNodeElement >> headerWidth [
 		  ifNotNil: [ :label | label extent x ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> height [
 	"The height of the node, which is the one of its dimension, as its width"
 
@@ -312,12 +312,12 @@ TLBlocNodeElement >> innerBorder [
 	^ innerBorder
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocNodeElement >> isNode [
 	^ true
 ]
 
-{ #category : 'triggers' }
+{ #category : 'testing' }
 TLBlocNodeElement >> isTrigger [
 	"A trigger is a small node element on the side of another node, which executes an action when it is clicked"
 
@@ -428,7 +428,7 @@ TLBlocNodeElement >> placementCenteredAt: aCenter [
 	^ aCenter - (dimension / 2)
 ]
 
-{ #category : 'layout' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> position: aCenter [
 	"The layouts of Telescope place a node by its center, and Bloc places an element by its top left corner. Only the setter is the one of Telescope: Bloc reads #position to draw the element, so it must keep answering the top left corner. A node with a fixed position stays there: the layout counts it to place the others, but does not move it"
 
@@ -580,7 +580,7 @@ TLBlocNodeElement >> wasDragged: aBoolean [
 	wasDragged := aBoolean
 ]
 
-{ #category : 'accessing' }
+{ #category : 'api - bounds' }
 TLBlocNodeElement >> width [
 	"The width of the node, which is the one of its dimension: the layouts of Telescope ask it, and a Bloc element has no extent before it is laid out. Bloc advises not to redefine it: the extent of a node is always its dimension, so it does not change what Bloc sees"
 

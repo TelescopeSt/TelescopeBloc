@@ -112,7 +112,7 @@ TLBlocToolbarButton >> initialize [
 	self applyTheme
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocToolbarButton >> isToggle [
 
 	^ false

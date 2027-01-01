@@ -33,7 +33,7 @@ TLBlocMenuEntry >> execute [
 	^ action value
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocMenuEntry >> hasSubmenu [
 
 	^ false

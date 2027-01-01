@@ -33,7 +33,7 @@ TLBlocConnectionTaxi >> bestOf: someRoutes avoiding: someRectangles [
 	^ (self shortestOf: (someRoutes first: half) avoiding: someRectangles) ifNil: [ self shortestOf: (someRoutes allButFirst: half) avoiding: someRectangles ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'testing' }
 TLBlocConnectionTaxi >> does: aRoute avoid: someRectangles [
 
 	^ (1 to: aRoute size - 1) noneSatisfy: [ :index |
@@ -159,7 +159,7 @@ TLBlocConnectionTaxi >> margin [
 	^ 8
 ]
 
-{ #category : 'accessing' }
+{ #category : 'route' }
 TLBlocConnectionTaxi >> middleDirection [
 	"The direction of the middle segment, or the one of the whole line when it is empty, which is the case when the nodes are aligned"
 
@@ -171,7 +171,7 @@ TLBlocConnectionTaxi >> middleDirection [
 		  ifFalse: [ direction ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'route' }
 TLBlocConnectionTaxi >> middlePoint [
 	"The middle of the middle segment of a line with four points, which is the one between the two turns, and the point which is half way along the line when it has more"
 

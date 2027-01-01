@@ -6,13 +6,13 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> centerOfElementOf: aNode [
 
 	^ (connector elementFromTLDrawable: aNode) boundsInSpace center
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> centerOfNode: aNode [
 
 	| element |
@@ -20,7 +20,7 @@ TLBlocConnectorDragTest >> centerOfNode: aNode [
 	^ element measuredBounds position + (element dimension / 2)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> drag: anElement by: aVector [
 	"Presses on the element, moves the mouse in two steps, and releases it, like a user"
 
@@ -34,7 +34,7 @@ TLBlocConnectorDragTest >> drag: anElement by: aVector [
 	self settle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> dropNode: aNode onNode: anotherNode [
 	"Presses on the center of the first node, moves the mouse and releases it over the center of the second one: all the positions are the ones of the window"
 
@@ -50,21 +50,21 @@ TLBlocConnectorDragTest >> dropNode: aNode onNode: anotherNode [
 	self settle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> dropRecorder: aCollection [
 	"An action with the node which receives the drop and the node which was dropped on it: both entities are recorded"
 
 	^ (TLCustomWithParameterAction block: [ :target :dropped | aCollection add: target entity -> dropped entity ]) onDrop
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> nodeElement [
 	"The first node of the visualization"
 
 	^ connector elementFromTLDrawable: visualization allNodes first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> openDropDemo [
 	"Opens the demo of the people which are dropped on tasks, in a window with a connector of its own"
 
@@ -78,7 +78,7 @@ TLBlocConnectorDragTest >> openDropDemo [
 	self settle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> openWithInteractions: someInteractions [
 	"Opens again, with a visualization of the nodes 1, 2 and 3 which has the interactions, at their natural size"
 
@@ -101,7 +101,7 @@ TLBlocConnectorDragTest >> openWithInteractions: someInteractions [
 	self settle
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorDragTest >> personNamed: aName [
 
 	^ visualization allNodes detect: [ :node | node entity = aName ]

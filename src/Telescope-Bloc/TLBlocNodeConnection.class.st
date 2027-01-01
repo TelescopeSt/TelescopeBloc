@@ -62,7 +62,7 @@ TLBlocNodeConnection >> arrows [
 	^ arrows
 ]
 
-{ #category : 'updating' }
+{ #category : 'testing' }
 TLBlocNodeConnection >> avoidsOtherNodes [
 	"Whether the route goes around the nodes in its way, and so depends on their labels, which are measured after the first layout: only the segments do"
 
@@ -214,7 +214,7 @@ TLBlocNodeConnection >> initialize [
 	self clipChildren: false
 ]
 
-{ #category : 'updating' }
+{ #category : 'testing' }
 TLBlocNodeConnection >> isJoiningTheNodesWhereTheyAre [
 	"Whether the nodes are where they were when I joined them: false if I never did, or if something moved or resized a node since, for example a composite node which fits its children"
 

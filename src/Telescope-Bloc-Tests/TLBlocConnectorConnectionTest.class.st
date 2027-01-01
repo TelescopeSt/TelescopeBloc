@@ -9,7 +9,7 @@ Class {
 	#tag : 'Connection'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> assertRoute: aRoute avoidsTheNodeOfEntity: anEntity [
 
 	| rectangle |
@@ -17,13 +17,13 @@ TLBlocConnectorConnectionTest >> assertRoute: aRoute avoidsTheNodeOfEntity: anEn
 	aRoute points overlappingPairsDo: [ :from :to | self deny: (((from min: to) - 0.5 corner: (from max: to) + 0.5) intersects: rectangle) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> centerOf: anOutline [
 
 	^ anOutline encompassingRectangle center asPoint
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> elementOfConnectionStyledBy: aBlock [
 	"The block gets the style sheet of a connection between two nodes. Answers the element of the connection"
 
@@ -38,7 +38,7 @@ TLBlocConnectorConnectionTest >> elementOfConnectionStyledBy: aBlock [
 	^ connector elementFromTLDrawable: connection
 ]
 
-{ #category : 'tests - line style' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> elementOfConnectionStyledWith: aLineStyle [
 
 	| connection |
@@ -49,13 +49,13 @@ TLBlocConnectorConnectionTest >> elementOfConnectionStyledWith: aLineStyle [
 	^ connector elementFromTLDrawable: connection
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> elementOfEntity: anEntity [
 
 	^ connector elementFromTLDrawable: (visualization allNodesRecursively detect: [ :node | node entity = anEntity ])
 ]
 
-{ #category : 'tests - curves' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> openConnectionsBetweenTwoNodes: aCount direction: aBlock [
 	"Opens a visualization of the nodes 1 and 2 with the given number of connections between them. The block gets the index of a connection and its two nodes and answers the connection"
 
@@ -67,7 +67,7 @@ TLBlocConnectorConnectionTest >> openConnectionsBetweenTwoNodes: aCount directio
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests - curves' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> openDemo: aDemo [
 	"Opens the demo in a window with the connector of the test"
 
@@ -77,7 +77,7 @@ TLBlocConnectorConnectionTest >> openDemo: aDemo [
 	connector view space settleForDuration: 2 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> openSelfConnections: aCount [
 	"Opens a visualization of a node with the given number of connections from itself to itself and answers their elements"
 
@@ -90,7 +90,7 @@ TLBlocConnectorConnectionTest >> openSelfConnections: aCount [
 	^ connections collect: [ :connection | connector elementFromTLDrawable: connection ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> openThreeNodesInARowWithSegmentsFromFirstToLast: aCurveStyle [
 	"The second node is between the other two. Answers the connection from the first to the last"
 
@@ -106,7 +106,7 @@ TLBlocConnectorConnectionTest >> openThreeNodesInARowWithSegmentsFromFirstToLast
 	^ connector elementFromTLDrawable: connection
 ]
 
-{ #category : 'setup' }
+{ #category : 'running' }
 TLBlocConnectorConnectionTest >> setUp [
 
 	super setUp.
@@ -1002,7 +1002,7 @@ TLBlocConnectorConnectionTest >> testViewContentIncludesTheCurvesOfTheConnection
 			self assert: ((connector view contentRectangle expandBy: 0.01) containsRect: box) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorConnectionTest >> tipOf: anOutline pointing: aVector [
 	"The vertex of the outline which is the farthest along the vector"
 

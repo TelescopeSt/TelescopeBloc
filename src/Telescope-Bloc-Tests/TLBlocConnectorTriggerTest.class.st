@@ -6,7 +6,7 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> dragFrom: anElement at: aPoint by: aVector [
 	"Presses on the element, moves the mouse and releases it, like the user"
 
@@ -34,7 +34,7 @@ TLBlocConnectorTriggerTest >> dragFrom: anElement at: aPoint by: aVector [
 	connector view space settleForDuration: 500 milliSeconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> openNodeWithTrigger: aTriggerStyle counting: aCounter [
 	"Opens a visualization of the node 1, with a trigger which increments the counter for the node. The style of the trigger is a block, or a symbol. Answers the node"
 
@@ -50,7 +50,7 @@ TLBlocConnectorTriggerTest >> openNodeWithTrigger: aTriggerStyle counting: aCoun
 	^ node
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> plainTrigger [
 
 	^ [ :style :element |  ]
@@ -368,7 +368,7 @@ TLBlocConnectorTriggerTest >> testTriggerWhoseStyleHasALabelShowsIt [
 	self assert: trigger labelElement labelText equals: '+'
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> triggerElementOf: aNode [
 	"The element of the trigger of the first shape interaction of the node"
 
@@ -377,7 +377,7 @@ TLBlocConnectorTriggerTest >> triggerElementOf: aNode [
 	^ connector elementFromTLDrawable: (connector findTriggerFor: interaction forDrawable: aNode)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorTriggerTest >> triggerOf: aNode [
 
 	| interaction |

@@ -159,7 +159,7 @@ TLBlocLabelElement >> isCenteredOnNode [
 	^ placement horizontal = #center and: [ placement vertical = #center ]
 ]
 
-{ #category : 'placing' }
+{ #category : 'testing' }
 TLBlocLabelElement >> isInHeaderOfItsNode [
 
 	^ self parent headerLabel == self
@@ -190,7 +190,7 @@ TLBlocLabelElement >> lineElementWith: aString [
 	^ line
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocLabelElement >> looksLike: anotherLabel [
 	"Whether the other label shows the same text, in the same size and the same color: there is no need to replace one by the other"
 

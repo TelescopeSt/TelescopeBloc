@@ -34,7 +34,7 @@ TLBlocConnectionArrow class >> arrowsFrom: aStyleSheet lineColor: aColor [
 					  yourself ]
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'accessing' }
 TLBlocConnectionArrow class >> styleName [
 	"The name of the substyle of a connection which gives the shape and the color of the arrow"
 

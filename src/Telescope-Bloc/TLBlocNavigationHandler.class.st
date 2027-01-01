@@ -21,14 +21,14 @@ TLBlocNavigationHandler class >> on: aVisualization [
 		  yourself
 ]
 
-{ #category : 'installing' }
+{ #category : 'api - hooks' }
 TLBlocNavigationHandler >> onInstalledIn: anElement [
 
 	super onInstalledIn: anElement.
 	root := anElement
 ]
 
-{ #category : 'installing' }
+{ #category : 'api - hooks' }
 TLBlocNavigationHandler >> onUninstalledIn: anElement [
 
 	super onUninstalledIn: anElement.

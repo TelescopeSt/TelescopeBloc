@@ -6,14 +6,14 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> click: aNode [
 
 	(connector elementFromTLDrawable: aNode) dispatchEvent: BlClickEvent new.
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> connectFirstNodeToTheOthersOnMouseOver [
 	"Opens a visualization of three nodes, the first one being connected to the two others while the mouse is over it. Answers the first node"
 
@@ -27,33 +27,33 @@ TLBlocConnectorInteractionTest >> connectFirstNodeToTheOthersOnMouseOver [
 	^ nodes first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> connectionElement [
 
 	^ self connectionElements anyOne
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> connectionElements [
 
 	^ connector view content children select: [ :element | element class = TLBlocNodeConnection ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> connectionTargetEntities [
 	"The entities of the nodes the connection elements go to"
 
 	^ (self connectionElements collect: [ :element | (visualization allNodes detect: [ :node | (connector elementFromTLDrawable: node) == element toNode ]) entity ] as: Array) asSortedCollection asArray
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> counterAction: aCounter [
 	"An action which increments the first element of the array"
 
 	^ TLCustomAction block: [ :node | aCounter at: 1 put: (aCounter at: 1) + 1 ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> expandOnClick [
 	"Opens a visualization of the nodes 1 and 2, whose click adds a child of the entity multiplied by ten, or removes it again. Answers the first node"
 
@@ -65,27 +65,27 @@ TLBlocConnectorInteractionTest >> expandOnClick [
 	^ nodes first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> mouseEnter: aNode [
 
 	(connector elementFromTLDrawable: aNode) dispatchEvent: BlMouseEnterEvent new.
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> mouseLeave: aNode [
 
 	(connector elementFromTLDrawable: aNode) dispatchEvent: BlMouseLeaveEvent new.
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> nodeElements [
 
 	^ connector view content children select: [ :element | element class = TLBlocNodeElement ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> openNodesWith: someInteractions [
 	"Opens a visualization of the nodes 1, 2 and 3 which has the interactions"
 
@@ -95,7 +95,7 @@ TLBlocConnectorInteractionTest >> openNodesWith: someInteractions [
 	connector view space settleForDuration: 1 seconds
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> openTwoConnectedVisualizations [
 	"As the demo: clicking a node of the first visualization colors the opposite node of the second one in red, and the other way round in green. Each visualization has its own connector and window. Answers the second visualization and its connector"
 
@@ -123,7 +123,7 @@ TLBlocConnectorInteractionTest >> openTwoConnectedVisualizations [
 	^ other -> otherConnector
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> openWithHighlightOnMouseOver: aCustomizationBlock [
 	"Opens a visualization of two nodes connected one to the other, where the mouse over a node or over the connection changes the style. Answers the node 1"
 
@@ -138,7 +138,7 @@ TLBlocConnectorInteractionTest >> openWithHighlightOnMouseOver: aCustomizationBl
 	^ nodes first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> openWithRightClickCounter [
 	"Opens a visualization of a node whose right click increments a counter, and answers the counter in an array"
 
@@ -151,7 +151,7 @@ TLBlocConnectorInteractionTest >> openWithRightClickCounter [
 	^ counter
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> openWithTwoConnectionsAndTheirActions [
 	"Opens a visualization where the node 1 is connected to the node 2, and to the node 3 with a hidden connection. A click on the node 1 hides the first connection and shows the second one, a second click does the opposite. Answers the node 1"
 
@@ -168,7 +168,7 @@ TLBlocConnectorInteractionTest >> openWithTwoConnectionsAndTheirActions [
 	^ nodes first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorInteractionTest >> pressOn: anElement button: aButton [
 
 	anElement fireEvent: (BlMouseDownEvent new

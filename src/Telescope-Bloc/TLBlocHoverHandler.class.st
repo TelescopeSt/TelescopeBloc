@@ -8,7 +8,7 @@ Class {
 	#package : 'Telescope-Bloc'
 }
 
-{ #category : 'accessing' }
+{ #category : 'api - accessing' }
 TLBlocHoverHandler >> eventsToHandle [
 
 	^ {

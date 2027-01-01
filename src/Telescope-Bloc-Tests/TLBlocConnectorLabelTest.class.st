@@ -9,7 +9,7 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelTest >> labelHeightOf: aNode [
 
 	^ (connector elementFromTLDrawable: aNode) children first extent y
@@ -320,13 +320,13 @@ TLBlocConnectorLabelTest >> testWrappedLinesAreCentered [
 	self assert: (label children allSatisfy: [ :each | (each position x + (each extent x / 2) - (label extent x / 2)) abs < 1 ])
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelTest >> textColorOfLabelOf: aNode [
 
 	^ self textColorOfLine: (connector elementFromTLDrawable: aNode) children first children first
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorLabelTest >> textColorOfLine: aLineElement [
 	"The color of the text of a line of a label, or nil when the text has none"
 

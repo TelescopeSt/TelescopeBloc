@@ -6,7 +6,7 @@ Class {
 	#tag : 'Connector'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> assertEveryNodeIsInTheWindow [
 
 	| window |
@@ -14,7 +14,7 @@ TLBlocConnectorFitTest >> assertEveryNodeIsInTheWindow [
 	self nodeBoundsInWindow do: [ :rectangle | self assert: (window containsRect: rectangle) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> contentCenterInWindow [
 
 	| rectangle |
@@ -22,27 +22,27 @@ TLBlocConnectorFitTest >> contentCenterInWindow [
 	^ rectangle origin + (rectangle extent / 2)
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> contentRectangleInWindow [
 
 	^ Rectangle merging: self nodeBoundsInWindow asArray
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> labelBoundsInWindow [
 	"The rectangles of the labels of the nodes in the window"
 
 	^ visualization allNodes collect: [ :node | (connector elementFromTLDrawable: node) children first boundsInSpace asRectangle ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> nodeBoundsInWindow [
 	"The rectangles of the node elements in the window, whatever the zoom and the panning"
 
 	^ visualization allNodes collect: [ :node | (connector elementFromTLDrawable: node) boundsInSpace asRectangle ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocConnectorFitTest >> openNodes: aNumber [
 	"Opens a visualization of the given number of nodes, ten per line, in a window of 300 by 300"
 

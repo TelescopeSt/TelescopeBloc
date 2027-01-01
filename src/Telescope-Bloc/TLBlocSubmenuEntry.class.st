@@ -32,7 +32,7 @@ TLBlocSubmenuEntry >> execute [
 	^ nil
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocSubmenuEntry >> hasSubmenu [
 
 	^ true

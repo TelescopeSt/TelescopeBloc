@@ -6,25 +6,25 @@ Class {
 	#tag : 'Connection'
 }
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocOrthogonalRouterTest >> assertRoute: aRoute avoids: aRectangle [
 
 	aRoute overlappingPairsDo: [ :from :to | self deny: (((from min: to) - 0.5 corner: (from max: to) + 0.5) intersects: aRectangle) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocOrthogonalRouterTest >> assertRouteHasOnlyRightAngles: aRoute [
 
 	aRoute overlappingPairsDo: [ :from :to | self assert: (from x = to x or: [ from y = to y ]) ]
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocOrthogonalRouterTest >> bendsOf: aRoute [
 
 	^ aRoute size - 2
 ]
 
-{ #category : 'tests' }
+{ #category : 'helpers' }
 TLBlocOrthogonalRouterTest >> routeAround: someRectangles from: aStart to: anEnd [
 
 	^ (TLBlocOrthogonalRouter obstacles: someRectangles) routeFrom: aStart to: anEnd

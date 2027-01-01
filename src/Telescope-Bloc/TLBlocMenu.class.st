@@ -44,7 +44,7 @@ TLBlocMenu >> initialize [
 	entries := OrderedCollection new
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 TLBlocMenu >> isEmpty [
 
 	^ entries isEmpty

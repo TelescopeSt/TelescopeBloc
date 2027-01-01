@@ -56,7 +56,7 @@ TLDemoCatalogue class >> displayNameOf: aDemoSelector [
 	^ ' ' join: words
 ]
 
-{ #category : 'display' }
+{ #category : 'testing' }
 TLDemoCatalogue class >> does: aString startAWordAt: anIndex [
 
 	| character previous next |
