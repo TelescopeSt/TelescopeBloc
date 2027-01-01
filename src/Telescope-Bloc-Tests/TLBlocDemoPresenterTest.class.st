@@ -95,7 +95,7 @@ TLBlocDemoPresenterTest >> testFilteredDemosAreInTheAlphabeticalOrderOfTheirDisp
 	| presenter names |
 	presenter := TLBlocDemoPresenter new.
 	names := (presenter demosMatching: #style) collect: [ :selector | (TLDemoCatalogue displayNameOf: selector) asLowercase ].
-	self assert: names isNotEmpty.
+	self denyEmpty: names.
 	self assert: names asArray equals: names asSortedCollection asArray
 ]
 

@@ -169,7 +169,7 @@ TLBlocConnectorTriggerTest >> testRemovingTheShapeInteractionRemovesTheTrigger [
 	element := connector elementFromTLDrawable: node.
 	interaction := node allInteractions detect: [ :each | each class = TLShapeInteraction ].
 	connector removeShapeInteraction: interaction forDrawable: node.
-	self assert: (element children select: [ :child | child class = TLBlocNodeElement ]) isEmpty
+	self assertEmpty: (element children select: [ :child | child class = TLBlocNodeElement ])
 ]
 
 { #category : 'tests' }
@@ -179,7 +179,7 @@ TLBlocConnectorTriggerTest >> testTreeExplorerNodesHaveATrigger [
 	visualization generator: connector.
 	connector open: visualization inWindowSized: 800 @ 600 titled: 'Tree'.
 	connector view space settleForDuration: 2 seconds.
-	self assert: (connector view content children select: [ :child | child class = TLBlocNodeElement ]) isNotEmpty.
+	self denyEmpty: (connector view content children select: [ :child | child class = TLBlocNodeElement ]).
 	self assert:
 		((connector view content children select: [ :child | child class = TLBlocNodeElement ]) allSatisfy: [ :element | (element children count: [ :child | child class = TLBlocNodeElement ]) = 1 ])
 ]

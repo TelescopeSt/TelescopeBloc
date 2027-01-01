@@ -200,7 +200,7 @@ TLBlocConnectorDragTest >> testDraggingANodeJoinsAgainTheConnectionsWhichGoAroun
 	self settle.
 	routeBefore := (connector elementFromTLDrawable: other) route.
 	self drag: self nodeElement by: 0 @ 80.
-	self deny: (connector elementFromTLDrawable: other) route == routeBefore
+	self deny: (connector elementFromTLDrawable: other) route identicalTo: routeBefore
 ]
 
 { #category : 'tests' }
@@ -227,7 +227,7 @@ TLBlocConnectorDragTest >> testDraggingANodeOnlyJoinsAgainTheConnectionsOfThatNo
 		                joinedToTheNode.
 		                other } collect: [ :connection | (connector elementFromTLDrawable: connection) route ].
 	self drag: self nodeElement by: 0 @ 80.
-	self deny: (connector elementFromTLDrawable: joinedToTheNode) route == routesBefore first.
+	self deny: (connector elementFromTLDrawable: joinedToTheNode) route identicalTo: routesBefore first.
 	self assert: (connector elementFromTLDrawable: other) route identicalTo: routesBefore last
 ]
 

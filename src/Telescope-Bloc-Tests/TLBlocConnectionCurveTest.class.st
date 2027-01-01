@@ -234,7 +234,7 @@ TLBlocConnectionCurveTest >> testLoopOffsetTurnsTheLoopAroundTheNode [
 	| first second |
 	first := self loopAround: 100 @ 100 offset: 0.
 	second := self loopAround: 100 @ 100 offset: 20.
-	self deny: (first control closeTo: second control).
+	self deny: first control closeTo: second control.
 	self assert: second control x > first control x
 ]
 

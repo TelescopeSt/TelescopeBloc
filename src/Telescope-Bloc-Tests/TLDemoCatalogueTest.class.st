@@ -20,7 +20,7 @@ TLDemoCatalogueTest >> testDescriptionIsTheArgumentOfThePragmaOfTheDemo [
 	| pragma |
 	pragma := (TLDemos class >> #exampleSimpleConnections) pragmas detect: [ :each | each selector = #tlDescription: ].
 	self assert: (TLDemoCatalogue descriptionOf: #exampleSimpleConnections) equals: pragma arguments first.
-	self assert: (TLDemoCatalogue descriptionOf: #exampleSimpleConnections) isNotEmpty
+	self denyEmpty: (TLDemoCatalogue descriptionOf: #exampleSimpleConnections)
 ]
 
 { #category : 'tests' }
@@ -123,7 +123,7 @@ TLDemoCatalogueTest >> testEveryDemoHasADisplayNameWithoutThePrefix [
 	TLDemoCatalogue demoSelectors do: [ :selector |
 			| name |
 			name := TLDemoCatalogue displayNameOf: selector.
-			self assert: name isNotEmpty.
+			self denyEmpty: name.
 			self assert: name first isUppercase.
 			self deny: (name beginsWith: 'Example ').
 			self deny: (name includes: Character cr) ]

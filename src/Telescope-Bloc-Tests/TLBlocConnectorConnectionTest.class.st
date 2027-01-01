@@ -148,7 +148,7 @@ TLBlocConnectorConnectionTest >> testArrowWithoutShapeIsNotDrawn [
 
 	| element |
 	element := self elementOfConnectionStyledBy: [ :style | style > #base shape: TLNoShape ].
-	self assert: element arrows isEmpty
+	self assertEmpty: element arrows
 ]
 
 { #category : 'tests' }
@@ -241,7 +241,7 @@ TLBlocConnectorConnectionTest >> testConnectionHasNoArrowAtItsStartOrMiddleByDef
 
 	| element |
 	element := self elementOfConnectionStyledBy: [ :style |  ].
-	self assert: element arrows isEmpty
+	self assertEmpty: element arrows
 ]
 
 { #category : 'tests' }
