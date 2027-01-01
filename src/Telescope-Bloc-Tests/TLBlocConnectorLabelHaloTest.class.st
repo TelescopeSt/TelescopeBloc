@@ -4,8 +4,9 @@ I test the halo of the labels: an outline of the letters, in the opposite of the
 Class {
 	#name : 'TLBlocConnectorLabelHaloTest',
 	#superclass : 'TLBlocConnectorTest',
-	#category : 'Telescope-Bloc-Tests',
-	#package : 'Telescope-Bloc-Tests'
+	#category : 'Telescope-Bloc-Tests-Connector',
+	#package : 'Telescope-Bloc-Tests',
+	#tag : 'Connector'
 }
 
 { #category : 'helpers' }
