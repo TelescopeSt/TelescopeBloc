@@ -81,6 +81,8 @@ TLBlocGroup >> encompassingRectangle [
 { #category : 'initialization' }
 TLBlocGroup >> initialize [
 
+	super initialize.
+
 	element := TLBlocGroupElement new
 ]
 
