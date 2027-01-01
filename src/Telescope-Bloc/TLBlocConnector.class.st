@@ -47,8 +47,10 @@ Legend
 - The legend of a visualization is made of the entries of Telescope, static or dynamic, as a TLBlocLegendElement in the window, which keeps its element when the legend is made again.
 
 Not implemented
-- #generatePopupInteraction: and #generateBasicInteraction:onNode:, which nothing calls.
-- The property showChildrenConnectionsOnParent, which Telescope does not define.
+- #generateBasicInteraction:onNode:, which nothing calls.
+- The property showChildrenConnectionsOnParent, which Telescope does not implement.
+- #generateClientInteraction:onDrawable:targetingDrawable:, because the client interactions are for a web browser.
+- #notify:forVisualization:.
 "
 Class {
 	#name : 'TLBlocConnector',
